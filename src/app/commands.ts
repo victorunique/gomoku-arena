@@ -1,4 +1,4 @@
-import type { Level, Mode, Position, RecordV1, Seat } from '../domain/types';
+import type { Level, Mode, OpeningRule, Position, RecordV1, Seat } from '../domain/types';
 import type { PreferencesV1 } from '../platform/preferences';
 import type { HintReason } from '../worker/protocol';
 
@@ -31,6 +31,8 @@ export type AppState = {
   readonly prefs: PreferencesV1;
   readonly setupMode: 'cpu' | 'local';
   readonly setupLevel: Level;
+  readonly setupOpening: OpeningRule;
+  readonly setupFirstPlayer: Seat;
   readonly record: RecordV1 | null;
   readonly position: Position | null;
   readonly savedSummary: SavedSummary | null;
@@ -52,6 +54,8 @@ export function createInitialAppState(prefs: PreferencesV1): AppState {
     prefs,
     setupMode: prefs.lastMode,
     setupLevel: prefs.lastLevel,
+    setupOpening: prefs.lastOpening,
+    setupFirstPlayer: prefs.lastFirstPlayer,
     record: null,
     position: null,
     savedSummary: null,

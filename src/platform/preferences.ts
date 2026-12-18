@@ -1,4 +1,4 @@
-import type { Level } from '../domain/types';
+import type { Level, OpeningRule, Seat } from '../domain/types';
 import { WRITE_LOCK_NAME, type LockProvider } from './locks';
 
 export const PREFS_KEY = 'gomoku-arena:preferences';
@@ -11,6 +11,8 @@ export type PreferencesV1 = {
   readonly sound: boolean;
   readonly lastMode: 'cpu' | 'local';
   readonly lastLevel: Level;
+  readonly lastOpening: OpeningRule;
+  readonly lastFirstPlayer: Seat;
 };
 
 export const DEFAULT_PREFERENCES: PreferencesV1 = {
@@ -19,6 +21,8 @@ export const DEFAULT_PREFERENCES: PreferencesV1 = {
   sound: false,
   lastMode: 'cpu',
   lastLevel: 'easy',
+  lastOpening: 'basic',
+  lastFirstPlayer: 'P1',
 };
 
 export type StorageReader = {
@@ -42,6 +46,14 @@ function parseLevel(raw: unknown): Level {
   return raw === 'medium' || raw === 'hard' || raw === 'easy' ? raw : DEFAULT_PREFERENCES.lastLevel;
 }
 
+function parseOpening(raw: unknown): OpeningRule {
+  return raw === 'swap2' ? 'swap2' : 'basic';
+}
+
+function parseFirstPlayer(raw: unknown): Seat {
+  return raw === 'P2' ? 'P2' : 'P1';
+}
+
 export function loadPreferences(storage: StorageReader | null): { readonly ok: boolean; readonly prefs: PreferencesV1 } {
   if (storage === null) return { ok: false, prefs: DEFAULT_PREFERENCES };
   try {
@@ -59,6 +71,8 @@ export function loadPreferences(storage: StorageReader | null): { readonly ok: b
         sound: typeof rec['sound'] === 'boolean' ? rec['sound'] : false,
         lastMode: parseMode(rec['lastMode']),
         lastLevel: parseLevel(rec['lastLevel']),
+        lastOpening: parseOpening(rec['lastOpening']),
+        lastFirstPlayer: parseFirstPlayer(rec['lastFirstPlayer']),
       },
     };
   } catch {

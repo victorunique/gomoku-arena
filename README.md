@@ -5,7 +5,10 @@ Gomoku Arena is a pure client-side browser game implementing international **RIF
 ## Project Background
 
 - **Game Modes**: **Play vs Computer** (Easy, Medium, Hard) and **Two Players** (same device pass-and-play).
-- **Ruleset**: International RIF Gomoku (Articles 1-4): 15x15 intersections (`A1` bottom-left to `O15` top-right, centre `H8`), Swap2 opening (place 3 stones, opponent chooses Black, White, or Add Two Stones -> opener chooses colour -> White plays next), exact five-in-a-row wins, overlines (6+) continue play, no Renju forbidden moves.
+- **Game Styles**:
+  - **Classic (Default)**: Kid-friendly immediate start. In Play vs Computer, choose **You (Black)** or **Computer (Black)** to go first and play right away (`Play Again` preserves your first-move preference). In Two Players, Player 1 starts as Black.
+  - **Pro (Swap2)**: International RIF Gomoku Swap2 opening (place 3 stones -> opponent chooses Black, White, or Add Two Stones -> opener chooses colour -> White plays next; `Play Again` alternates opener).
+- **Ruleset**: 15x15 intersections (`A1` bottom-left to `O15` top-right, centre `H8`), exact five-in-a-row wins, overlines (6+) continue play, no Renju forbidden moves.
 - **UI & Accessibility**: British English (`en-GB`) interface, Light and Dark arcade themes (following system preference with manual override), WCAG 2.2 AA contrast and target sizes, WAI-ARIA Grid Pattern with roving `tabindex`, touch tap-to-preview + tap-to-confirm, zoom and 4-way pan for small screens, and synthesized Web Audio feedback (muted by default).
 - **Offline & Persistence**: Inline Web Worker bundled into the main static output so the game continues offline after initial load. Unfinished games and preferences persist in `localStorage` coordinated via Web Locks (`gomoku-arena:write`) for cross-tab safety.
 
@@ -101,17 +104,18 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 ### Web UI
 1. Open the app (`npm run dev` or `npm run preview`).
-2. Select **Play vs Computer** (Easy / Medium / Hard) or **Two Players**, then click **Start Game**.
-3. Follow the on-screen Swap2 prompts (place Black, White, Black -> opponent chooses colour or Add Two Stones -> White plays next).
+2. Select **Play vs Computer** (Easy / Medium / Hard) or **Two Players**.
+3. Choose **Classic** (default - pick `You (Black)` or `Computer (Black)` as first move in CPU mode and play immediately) or **Pro (Swap2)** (tournament Swap2 opening), then click **Start Game**.
 4. Use **Undo**, **Hint**, **Zoom in**, **Sound**, **Light/Dark mode**, **How to Play**, and **More** (Offer Draw, Resign, Clear Local Data).
 5. Keyboard controls: `Tab` into the board, Arrow keys to navigate intersections, `Enter` or `Space` to place, `Esc` to cancel preview or close dialogs.
 
 ### Standalone CLI Tools
 
 ```bash
-# Inspect and validate a saved RecordV1 JSON file
+# Inspect and validate Classic or Pro (Swap2) games
 npm run cli:domain -- --help
-npm run cli:domain -- --moves "H8,I8,H9" --add-two "G7,J9" --choose white
+npm run cli:domain -- --opening basic --moves "H8,I8,H9"
+npm run cli:domain -- --opening swap2 --moves "H8,I8,H9" --add-two "G7,J9" --choose white
 
 # Evaluate a position or run AI move calculation from CLI
 npm run cli:engine -- --help

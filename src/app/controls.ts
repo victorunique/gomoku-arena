@@ -39,6 +39,11 @@ function isChoicePhase(phase: LivePhase): boolean {
   return phase === 'S2' || phase === 'S4';
 }
 
+function canOfferDrawNow(record: RecordV1, position: Position): boolean {
+  const bothActed = record.openingRule === 'swap2' || position.count >= 2;
+  return bothActed && !record.offeredAt.includes(record.events.length);
+}
+
 function deriveLiveControls(
   record: RecordV1,
   position: Position,
@@ -50,7 +55,6 @@ function deriveLiveControls(
   const cpuTurn = isCpuSeat(record, actor);
   const humanActive = !cpuTurn && !isThinking;
   const s5Human = humanActive && phase === 'S5';
-  const offered = record.offeredAt.includes(record.events.length);
   return {
     isCpuTurn: cpuTurn,
     isGameOver: false,
@@ -59,7 +63,7 @@ function deriveLiveControls(
     canAddTwo: humanActive && phase === 'S2',
     canUndo: computeUndoPrefix(record, position) !== null,
     canHint: s5Human || (!cpuTurn && phase === 'S5' && hasHint),
-    canOfferDraw: s5Human && !offered,
+    canOfferDraw: s5Human && canOfferDrawNow(record, position),
     canResign: s5Human,
   };
 }

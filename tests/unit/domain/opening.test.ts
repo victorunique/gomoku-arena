@@ -110,6 +110,7 @@ describe('Swap2 opening state machine (R-01, R-02, TDD §06)', () => {
       schemaVersion: 1,
       gameId: '4e704838-a0bd-483b-81bd-73ca80382aab',
       revision: 7,
+      openingRule: 'swap2',
       mode: 'cpu',
       difficulty: 'hard',
       opener: 'P1',
@@ -143,6 +144,32 @@ describe('Swap2 opening state machine (R-01, R-02, TDD §06)', () => {
     if (p7.ok) {
       expect(p7.position.last).toBe(129);
       expect(p7.position.count).toBe(5);
+    }
+  });
+
+  it('Classic (basic) mode starts immediately in S5 with opener as Black', () => {
+    for (const opener of ['P1', 'P2'] as const) {
+      const other: Seat = opener === 'P1' ? 'P2' : 'P1';
+      const rec = createInitialRecord({
+        gameId: `basic-${opener}`,
+        mode: 'cpu',
+        difficulty: 'easy',
+        openingRule: 'basic',
+        opener,
+        seed: 7,
+      });
+      const r0 = replayRecord(rec);
+      expect(r0.ok).toBe(true);
+      if (!r0.ok) continue;
+      expect(r0.position.black).toBe(opener);
+      expect(r0.position.white).toBe(other);
+      expect(r0.position.turn).toEqual({ phase: 'S5', actor: opener, stone: 1 });
+
+      const m1 = applyEvent(rec, r0.position, { type: 'PLACE', phase: 'S5', actor: opener, at: idx('H8'), stone: 1 });
+      expect(m1.ok).toBe(true);
+      if (m1.ok) {
+        expect(m1.position.turn).toEqual({ phase: 'S5', actor: other, stone: 2 });
+      }
     }
   });
 });

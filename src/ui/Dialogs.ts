@@ -44,8 +44,8 @@ function renderHelpDialog(cb: DialogCallbacks): HTMLElement {
         h('p', undefined, ["Place stones where the lines cross. Make a line of exactly five across, down or diagonally. Six or more in one line doesn't win."]),
       ]),
       h('div', 'help-section', [
-        h('h3', undefined, ['Start with Swap2']),
-        h('p', undefined, ['One player places black, white, then black. The other player can choose a colour or add white, then black. If they add two stones, the first player chooses. White plays next.']),
+        h('h3', undefined, ['Classic or Pro (Swap2)']),
+        h('p', undefined, ['In Classic mode, choose who plays Black first and start immediately. In Pro (Swap2), one player places black, white, then black, and the other chooses a colour or adds two more stones before White plays next.']),
       ]),
       h('div', 'help-section', [
         h('h3', undefined, ['Try a move']),

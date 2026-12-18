@@ -49,6 +49,8 @@ describe('preferences and repository persistence', () => {
         sound: true,
         lastMode: 'cpu',
         lastLevel: 'easy',
+        lastOpening: 'basic',
+        lastFirstPlayer: 'P1',
       });
     }
 
@@ -92,6 +94,25 @@ describe('preferences and repository persistence', () => {
     };
     const saveB = await commitGameRecord(storage, locks, recordToken(rec0), recB, () => true);
     expect(saveB.status).toBe('CONFLICT');
+
+    // Legacy v1 record without openingRule defaults cleanly to swap2
+    const legacyJson = JSON.stringify({
+      schemaVersion: 1,
+      gameId: 'legacy-1',
+      revision: 0,
+      mode: 'local',
+      difficulty: null,
+      opener: 'P1',
+      seed: 1,
+      events: [],
+      offeredAt: [],
+    });
+    storage.setItem(GAME_KEY, legacyJson);
+    const legacyLoaded = loadGameRecord(storage);
+    expect(legacyLoaded.status).toBe('OK');
+    if (legacyLoaded.status === 'OK') {
+      expect(legacyLoaded.record.openingRule).toBe('swap2');
+    }
 
     // Future schema version is PROTECTED and not overwritten
     storage.setItem(GAME_KEY, JSON.stringify({ schemaVersion: 99, future: true }));

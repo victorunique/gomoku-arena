@@ -1,7 +1,7 @@
 import { indexToCoord } from '../domain/board';
 import { otherSeat } from '../domain/opening';
 import { applyEvent, createInitialRecord, replayRecord } from '../domain/replay';
-import type { Level, Mode, MoveEvent, Position, RecordV1, Seat, Stone, Turn } from '../domain/types';
+import type { Level, Mode, MoveEvent, OpeningRule, Position, RecordV1, Seat, Stone, Turn } from '../domain/types';
 import { applyUndo } from '../domain/undo';
 import type { LockProvider } from '../platform/locks';
 import { loadPreferences, savePreferencesPatch, type PreferencesV1, type ThemePreference } from '../platform/preferences';
@@ -40,7 +40,9 @@ export type AppController = {
   readonly init: () => Promise<void>;
   readonly setSetupMode: (mode: 'cpu' | 'local') => void;
   readonly setSetupLevel: (level: Level) => void;
-  readonly startNewGame: (modeOverride?: Mode) => Promise<void>;
+  readonly setSetupOpening: (opening: OpeningRule) => void;
+  readonly setSetupFirstPlayer: (seat: Seat) => void;
+  readonly startNewGame: (modeOverride?: Mode, openingOverride?: OpeningRule, openerOverride?: Seat) => Promise<void>;
   readonly resumeSavedGame: () => void;
   readonly placeStone: (at: number) => Promise<void>;
   readonly chooseColour: (stone: Stone) => Promise<void>;
@@ -285,6 +287,8 @@ class GomokuController implements AppController {
       prefs: prefRes.prefs,
       setupMode: prefRes.prefs.lastMode,
       setupLevel: prefRes.prefs.lastLevel,
+      setupOpening: prefRes.prefs.lastOpening,
+      setupFirstPlayer: prefRes.prefs.lastFirstPlayer,
     };
     if (loaded.status === 'OK') {
       this.confirmedToken = loaded.token;
@@ -309,13 +313,31 @@ class GomokuController implements AppController {
     this.emit({ setupLevel: level });
   }
 
-  private async launchGame(chosen: Mode, opener: Seat): Promise<void> {
+  public setSetupOpening(opening: OpeningRule): void {
+    this.emit({ setupOpening: opening });
+  }
+
+  public setSetupFirstPlayer(seat: Seat): void {
+    this.emit({ setupFirstPlayer: seat });
+  }
+
+  private startAnnouncement(chosen: Mode, openingRule: OpeningRule, opener: Seat): string {
+    if (openingRule === 'swap2') return 'Game started. Opening 1 of 3.';
+    if (chosen.mode === 'cpu' && opener === 'P2') return 'Game started. Computer plays first.';
+    return 'Game started. Black plays first.';
+  }
+
+  private async launchGame(chosen: Mode, openingRule: OpeningRule, opener: Seat): Promise<void> {
     this.invalidateTasks(true);
-    const record = createInitialRecord({ ...chosen, gameId: this.deps.idGen(), opener, seed: this.deps.seedGen() });
+    const record = createInitialRecord({ ...chosen, openingRule, gameId: this.deps.idGen(), opener, seed: this.deps.seedGen() });
     const replayed = replayRecord(record);
     if (!replayed.ok || !(await this.persistRecord(record))) return;
-    const prefPatch: Partial<Omit<PreferencesV1, 'schemaVersion'>> =
-      chosen.mode === 'cpu' ? { lastMode: 'cpu', lastLevel: chosen.difficulty } : { lastMode: 'local' };
+    const basePatch: Partial<Omit<PreferencesV1, 'schemaVersion'>> = {
+      lastMode: chosen.mode,
+      lastOpening: openingRule,
+      lastFirstPlayer: chosen.mode === 'cpu' && openingRule === 'basic' ? opener : this.state.setupFirstPlayer,
+    };
+    const prefPatch = chosen.mode === 'cpu' ? { ...basePatch, lastLevel: chosen.difficulty } : basePatch;
     const updatedPrefs = await savePreferencesPatch(this.deps.storage, this.deps.locks, prefPatch);
     this.emit({
       screen: 'play',
@@ -326,14 +348,16 @@ class GomokuController implements AppController {
       dialog: null,
       hint: null,
       notice: null,
-      announcement: 'Game started. Opening 1 of 3.',
+      announcement: this.startAnnouncement(chosen, openingRule, opener),
     });
     this.reconcileTasks();
   }
 
-  public startNewGame(modeOverride?: Mode): Promise<void> {
+  public startNewGame(modeOverride?: Mode, openingOverride?: OpeningRule, openerOverride?: Seat): Promise<void> {
     const chosen = modeOverride ?? toMode(this.state.setupMode, this.state.setupLevel);
-    return this.launchGame(chosen, 'P1');
+    const openingRule = openingOverride ?? this.state.setupOpening;
+    const defaultOpener: Seat = openingRule === 'basic' && chosen.mode === 'cpu' ? this.state.setupFirstPlayer : 'P1';
+    return this.launchGame(chosen, openingRule, openerOverride ?? defaultOpener);
   }
 
   public resumeSavedGame(): void {
@@ -497,7 +521,8 @@ class GomokuController implements AppController {
     const { record } = this.state;
     if (record === null) return Promise.resolve();
     const mode: Mode = record.mode === 'cpu' ? { mode: 'cpu', difficulty: record.difficulty } : { mode: 'local', difficulty: null };
-    return this.launchGame(mode, otherSeat(record.opener));
+    const nextOpener: Seat = record.openingRule === 'basic' ? record.opener : otherSeat(record.opener);
+    return this.launchGame(mode, record.openingRule, nextOpener);
   }
 
   public async leaveToSetup(): Promise<void> {

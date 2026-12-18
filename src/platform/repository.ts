@@ -1,6 +1,6 @@
 import { isValidIndex } from '../domain/board';
 import { replayRecord } from '../domain/replay';
-import type { Level, MoveEvent, Position, RecordV1, Seat, Stone } from '../domain/types';
+import type { Level, MoveEvent, OpeningRule, Position, RecordV1, Seat, Stone } from '../domain/types';
 import { WRITE_LOCK_NAME, type LockProvider } from './locks';
 import { PREFS_KEY, type StorageLike, type StorageReader } from './preferences';
 
@@ -111,15 +111,23 @@ function parseHeader(rec: Record<string, unknown>): { gameId: string; revision: 
   return { gameId, revision: rev, seed, opener: rec['opener'] };
 }
 
+function parseOpeningRule(val: unknown): OpeningRule | null {
+  if (val === undefined || val === 'swap2') return 'swap2';
+  if (val === 'basic') return 'basic';
+  return null;
+}
+
 function parseRecordFields(rec: Record<string, unknown>): RecordV1 | null {
   const header = parseHeader(rec);
   if (header === null) return null;
+  const openingRule = parseOpeningRule(rec['openingRule']);
+  if (openingRule === null) return null;
   const events = parseEvents(rec['events']);
   if (events === null) return null;
   const offeredAt = parseOfferedAt(rec['offeredAt'], events.length);
   if (offeredAt === null) return null;
 
-  const base = { schemaVersion: 1 as const, ...header, events, offeredAt };
+  const base = { schemaVersion: 1 as const, ...header, openingRule, events, offeredAt };
   if (rec['mode'] === 'cpu' && isLevel(rec['difficulty'])) {
     return { ...base, mode: 'cpu', difficulty: rec['difficulty'] };
   }

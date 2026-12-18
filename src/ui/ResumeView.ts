@@ -44,7 +44,11 @@ function createThumbStage(summary: SavedSummary): HTMLElement {
 
 export function renderResumeView(props: ResumeViewProps): HTMLElement {
   const { record, position } = props.summary;
-  const modeText = record.mode === 'cpu' ? `Play vs Computer · ${levelLabel(record.difficulty)}` : 'Two Players';
+  const styleText = record.openingRule === 'swap2' ? COPY.styleSwap2 : COPY.styleBasic;
+  const modeText =
+    record.mode === 'cpu'
+      ? `Play vs Computer · ${levelLabel(record.difficulty)} · ${styleText}`
+      : `Two Players · ${styleText}`;
   return h('section', 'resume-wrap', [
     h('h2', undefined, [COPY.resumeTitle]),
     h('p', 'mode-kicker', [modeText]),

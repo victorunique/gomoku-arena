@@ -30,6 +30,8 @@ describe('commands, controls, and canCpuAcceptDraw exhaustive tests', () => {
       prefs: DEFAULT_PREFERENCES,
       setupMode: 'cpu',
       setupLevel: 'easy',
+      setupOpening: 'basic',
+      setupFirstPlayer: 'P1',
       record: null,
       position: null,
       savedSummary: null,
@@ -108,6 +110,12 @@ describe('commands, controls, and canCpuAcceptDraw exhaustive tests', () => {
     expect(cS5.canHint).toBe(true);
     expect(deriveControls(s5Rec, rS5.position, true, true).canHint).toBe(true);
     expect(deriveControls(s5Rec, rS5.position, true, false).canHint).toBe(false);
+
+    // Basic mode requires both players to have acted (count >= 2) before Offer Draw is enabled
+    const basicRec = createInitialRecord({ gameId: 'b-draw', mode: 'cpu', difficulty: 'easy', openingRule: 'basic', opener: 'P1', seed: 1 });
+    const basicPos0 = createInitialPosition('P1', 'basic');
+    expect(deriveControls(basicRec, basicPos0, false, false).canOfferDraw).toBe(false);
+    expect(deriveControls(basicRec, { ...basicPos0, count: 2 }, false, false).canOfferDraw).toBe(true);
 
     // END state
     const endPos = { ...rS5.position, turn: { phase: 'END' as const, outcome: { kind: 'full' as const } } };

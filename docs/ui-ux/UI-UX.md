@@ -91,9 +91,9 @@
 ### 3.1　开局设置
 
 - 宽屏采用左侧规则演示、右侧设置。示例只示意五连，不能点击。新手第一眼应看到 `Five in a row` 和 `Make exactly five. A longer line won’t win.`。
-- 右侧先选择对手，再选难度，最后给出开局提示和唯一主按钮 Start Game。两组均采用带可见标签的单选组。选中项同时有实心勾、描边和填色。点击整块可选。
-- Play vs Computer 的说明为 `Practise at your own pace.`。Two Players 的说明为 `Take turns on this device.`。选双人后移除难度组及其 Tab 停靠点，再切回恢复上一次电脑难度。
-- 默认显示 `Swap2 opening · You place three stones first.`。同机改为 `Player 1 places three stones first.`。切换模式不自动开局。正在恢复或进入棋局时防止重复激活。
+- 右侧依次选择对手（Play vs Computer / Two Players）、开局风格（Game style：Classic 默认 / Pro (Swap2)）、先手选择（仅在人机 + Classic 时显示 First move：You (Black) / Computer (Black)）、难度（仅人机显示 Easy / Medium / Hard），最后给出开局提示和唯一主按钮 Start Game。所有选项组均采用带可见标签的原生单选组。
+- Play vs Computer 的说明为 `Practise at your own pace.`。Two Players 的说明为 `Take turns on this device.`。选双人后移除难度组与先手组，再切回恢复上一次设置。
+- Classic 默认显示 `Classic · You play Black and go first.`（后手时为 `Classic · Computer plays Black and goes first.`，双人为 `Classic · Player 1 plays Black and goes first.`）；Pro (Swap2) 显示 `Pro (Swap2) · You place three stones first.`。切换选项不自动开局。
 - 390 宽手机将大图收成非交互的五子横幅。320×568 及短屏优先保留操作和简明目标，可隐藏横幅、压缩留白、允许纵向滚动。按钮不得遮住最后一行设置。
 
 ![手机设置 · 浅色。简化规则插画，模式、难度、Swap2 和开始动作按顺序排列。](figures/15-mobile-setup.png)

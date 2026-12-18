@@ -12,17 +12,40 @@ async function clickIntersection(page: Page, col: number, row: number): Promise<
 }
 
 test.describe('Gomoku Arena E2E', () => {
-  test('Setup defaults, Two Players full Swap2 Add-Two flow, exact-5 win, and Play Again opener swap', async ({ page }) => {
+  test('Classic (default) mode: defaults, Computer-first immediate AI move, and Play Again keeps choice', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 856 });
     await page.goto('/');
 
-    // Setup defaults: Play vs Computer + Easy pre-selected
+    // Setup defaults: Play vs Computer + Classic + You (Black) + Easy
     await expect(page.getByTestId('mode-cpu')).toHaveAttribute('data-checked', 'true');
+    await expect(page.getByTestId('opening-basic')).toHaveAttribute('data-checked', 'true');
+    await expect(page.getByTestId('first-P1')).toHaveAttribute('data-checked', 'true');
     await expect(page.getByTestId('level-easy')).toHaveAttribute('data-checked', 'true');
 
-    // Switch to Two Players -> difficulty hidden
+    // Choose Computer (Black) goes first -> start -> Computer immediately places H8 (112)
+    await page.getByTestId('first-P2').click();
+    await page.getByTestId('btn-start').click();
+    await expect(page.locator('[data-index="112"]')).toHaveAttribute('aria-label', 'H8, black, last move', { timeout: 5000 });
+    await expect(page.getByTestId('turn-heading')).toContainText('Your turn');
+
+    // Resign via More -> Play Again keeps Computer going first
+    await page.getByTestId('btn-more').click();
+    await page.getByTestId('more-resign').click();
+    await page.getByTestId('btn-confirm-resign').click();
+    await expect(page.getByTestId('btn-play-again')).toBeVisible();
+    await page.getByTestId('btn-play-again').click();
+    await expect(page.locator('[data-index="112"]')).toHaveAttribute('aria-label', 'H8, black, last move', { timeout: 5000 });
+  });
+
+  test('Pro (Swap2) mode: Two Players full Swap2 Add-Two flow, exact-5 win, and Play Again opener swap', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 856 });
+    await page.goto('/');
+
+    // Switch to Two Players -> difficulty & first-move hidden -> select Pro (Swap2)
     await page.getByTestId('mode-local').click();
     await expect(page.getByTestId('level-easy')).toHaveCount(0);
+    await expect(page.getByTestId('first-P1')).toHaveCount(0);
+    await page.getByTestId('opening-swap2').click();
     await page.getByTestId('btn-start').click();
 
     // S1: Player 1 places H8 (7,7), I8 (8,7), H9 (7,8)
@@ -63,12 +86,12 @@ test.describe('Gomoku Arena E2E', () => {
     await expect(page.getByTestId('turn-heading')).toContainText('Player 1 wins!');
     await expect(page.getByTestId('btn-play-again')).toBeVisible();
 
-    // Play Again swaps opener to Player 2
+    // Play Again in Pro (Swap2) swaps opener to Player 2
     await page.getByTestId('btn-play-again').click();
     await expect(page.getByTestId('turn-heading')).toContainText('Player 2');
   });
 
-  test('Play vs Computer, reload resume, theme toggle, keyboard placement, and offline resilience', async ({ page, context }) => {
+  test('Classic Play vs Computer: reload resume, theme toggle, keyboard placement, and offline resilience', async ({ page, context }) => {
     await page.setViewportSize({ width: 1280, height: 856 });
     await page.goto('/');
 
@@ -76,30 +99,27 @@ test.describe('Gomoku Arena E2E', () => {
     await page.getByTestId('btn-theme').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-    // Start CPU game (Easy)
+    // Start default Classic CPU game (You go first as Black)
     await page.getByTestId('btn-start').click();
+    await expect(page.getByTestId('turn-heading')).toContainText('Your turn');
 
-    // Place first stone via keyboard (Tab to grid -> Enter on H8)
+    // Place first stone via keyboard (focus H8 -> Enter) -> CPU replies automatically
     const h8Cell = page.locator('[data-index="112"]');
     await h8Cell.focus();
     await page.keyboard.press('Enter');
-    await expect(h8Cell).toHaveAttribute('aria-label', 'H8, black, last move');
-
-    // ArrowRight -> I8 -> Enter (white)
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('Enter');
-    await expect(page.locator('[data-index="113"]')).toHaveAttribute('aria-label', 'I8, white, last move');
+    await expect(h8Cell).toHaveAttribute('aria-label', /H8, black/);
+    await expect(page.getByTestId('turn-heading')).toContainText('Your turn', { timeout: 5000 });
 
     // Reload -> Resume screen appears with Resume Game
     await page.reload();
     await expect(page.getByTestId('btn-resume')).toBeVisible();
     await page.getByTestId('btn-resume').click();
-    await expect(page.locator('[data-index="113"]')).toHaveAttribute('aria-label', 'I8, white, last move');
+    await expect(h8Cell).toHaveAttribute('aria-label', /H8, black/);
 
-    // Go offline after initial load and finish S1 so CPU responds offline via inline worker!
+    // Go offline after initial load and play another move -> CPU responds offline!
     await context.setOffline(true);
-    await clickIntersection(page, 7, 8); // H9 black -> S2 CPU decides!
-    await expect(page.getByTestId('turn-heading')).not.toContainText('Opening', { timeout: 5000 });
+    await clickIntersection(page, 0, 0); // A1 black
+    await expect(page.getByTestId('turn-heading')).toContainText('Your turn', { timeout: 5000 });
     await context.setOffline(false);
   });
 
@@ -126,10 +146,10 @@ test.describe('Gomoku Arena E2E', () => {
 
     // Zoom in and pan controls work on mobile portrait
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByTestId('btn-zoom-side').click();
+    await page.getByTestId('btn-zoom').click();
     await expect(page.getByTestId('pan-left')).toBeVisible();
     await page.getByTestId('pan-right').click();
-    await page.getByTestId('btn-zoom-side').click();
+    await page.getByTestId('btn-zoom').click();
     await expect(page.getByTestId('pan-left')).toHaveCount(0);
   });
 });

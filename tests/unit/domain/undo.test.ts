@@ -95,6 +95,7 @@ describe('undo boundaries and prefix truncation (F-01, F-02)', () => {
       schemaVersion: 1,
       gameId: 'cpu-u',
       revision: 5,
+      openingRule: 'swap2',
       mode: 'cpu',
       difficulty: 'medium',
       opener: 'P1',

@@ -1,14 +1,18 @@
-import type { Level } from '../domain/types';
+import type { Level, OpeningRule, Seat } from '../domain/types';
 import { buttonEl, h } from './dom';
 import { COPY, levelLabel } from './en-GB';
 
 export type SetupViewProps = {
   readonly mode: 'cpu' | 'local';
   readonly level: Level;
+  readonly opening: OpeningRule;
+  readonly firstPlayer: Seat;
   readonly compact: boolean;
   readonly narrow: boolean;
   readonly onModeChange: (mode: 'cpu' | 'local') => void;
   readonly onLevelChange: (level: Level) => void;
+  readonly onOpeningChange: (opening: OpeningRule) => void;
+  readonly onFirstPlayerChange: (seat: Seat) => void;
   readonly onStart: () => void;
 };
 
@@ -65,25 +69,63 @@ function renderModeOption(
   return label;
 }
 
-function renderDifficultyGroup(level: Level, onChange: (l: Level) => void): HTMLFieldSetElement {
-  const fieldset = h('fieldset', 'radio-group', [h('legend', undefined, [COPY.difficultyLabel])]);
-  const row = h('div', 'level-row');
-  for (const lvl of ['easy', 'medium', 'hard'] as const) {
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'cpu-level';
-    input.value = lvl;
-    input.checked = level === lvl;
-    input.className = 'sr-only';
-    input.addEventListener('change', () => onChange(lvl));
+function renderPillOption(
+  name: string,
+  value: string,
+  labelText: string,
+  checked: boolean,
+  testId: string,
+  onSelect: () => void,
+): HTMLLabelElement {
+  const input = document.createElement('input');
+  input.type = 'radio';
+  input.name = name;
+  input.value = value;
+  input.checked = checked;
+  input.className = 'sr-only';
+  input.addEventListener('change', onSelect);
 
-    const pill = h('label', 'level-pill', [input, levelLabel(lvl)]);
-    pill.dataset['checked'] = String(level === lvl);
-    pill.dataset['testid'] = `level-${lvl}`;
-    row.append(pill);
+  const pill = h('label', 'level-pill', [input, labelText]);
+  pill.dataset['checked'] = String(checked);
+  pill.dataset['testid'] = testId;
+  return pill;
+}
+
+function renderDifficultyGroup(level: Level, onChange: (l: Level) => void): HTMLFieldSetElement {
+  const row = h('div', 'level-row', [
+    renderPillOption('cpu-level', 'easy', levelLabel('easy'), level === 'easy', 'level-easy', () => onChange('easy')),
+    renderPillOption('cpu-level', 'medium', levelLabel('medium'), level === 'medium', 'level-medium', () => onChange('medium')),
+    renderPillOption('cpu-level', 'hard', levelLabel('hard'), level === 'hard', 'level-hard', () => onChange('hard')),
+  ]);
+  return h('fieldset', 'radio-group', [h('legend', undefined, [COPY.difficultyLabel]), row]);
+}
+
+function renderOpeningGroup(opening: OpeningRule, onChange: (o: OpeningRule) => void): HTMLFieldSetElement {
+  const row = h('div', 'pair-row', [
+    renderPillOption('opening-style', 'basic', COPY.styleBasic, opening === 'basic', 'opening-basic', () => onChange('basic')),
+    renderPillOption('opening-style', 'swap2', COPY.styleSwap2, opening === 'swap2', 'opening-swap2', () => onChange('swap2')),
+  ]);
+  return h('fieldset', 'radio-group', [h('legend', undefined, [COPY.styleLabel]), row]);
+}
+
+function renderFirstMoveGroup(first: Seat, onChange: (s: Seat) => void): HTMLFieldSetElement {
+  const row = h('div', 'pair-row', [
+    renderPillOption('first-move', 'P1', COPY.firstYou, first === 'P1', 'first-P1', () => onChange('P1')),
+    renderPillOption('first-move', 'P2', COPY.firstCpu, first === 'P2', 'first-P2', () => onChange('P2')),
+  ]);
+  return h('fieldset', 'radio-group', [h('legend', undefined, [COPY.firstMoveLabel]), row]);
+}
+
+function setupSummaryNote(props: SetupViewProps): string {
+  if (props.opening === 'swap2') {
+    return props.mode === 'cpu'
+      ? 'Pro (Swap2) · You place three stones first.'
+      : 'Pro (Swap2) · Player 1 places three stones first.';
   }
-  fieldset.append(row);
-  return fieldset;
+  if (props.mode === 'local') return 'Classic · Player 1 plays Black and goes first.';
+  return props.firstPlayer === 'P1'
+    ? 'Classic · You play Black and go first.'
+    : 'Classic · Computer plays Black and goes first.';
 }
 
 function renderSetupPanel(props: SetupViewProps): HTMLElement {
@@ -92,16 +134,19 @@ function renderSetupPanel(props: SetupViewProps): HTMLElement {
     renderModeOption('cpu', COPY.modeCpu, COPY.modeCpuDesc, props.mode === 'cpu', () => props.onModeChange('cpu')),
     renderModeOption('local', COPY.modeLocal, COPY.modeLocalDesc, props.mode === 'local', () => props.onModeChange('local')),
   ]);
-  const openerNote =
-    props.mode === 'cpu'
-      ? 'Swap2 opening · You place three stones first.'
-      : 'Swap2 opening · Player 1 places three stones first.';
   const nodes: Node[] = [
     h('div', undefined, [h('h2', undefined, [COPY.setupTitle]), h('p', 'setup-subtitle', [COPY.setupSubtitle])]),
     modeFieldset,
+    renderOpeningGroup(props.opening, props.onOpeningChange),
   ];
+  if (props.mode === 'cpu' && props.opening === 'basic') {
+    nodes.push(renderFirstMoveGroup(props.firstPlayer, props.onFirstPlayerChange));
+  }
   if (props.mode === 'cpu') nodes.push(renderDifficultyGroup(props.level, props.onLevelChange));
-  nodes.push(h('p', 'turn-sub', [openerNote]), buttonEl(COPY.startGame, props.onStart, { className: 'btn-primary btn-full', testId: 'btn-start' }));
+  nodes.push(
+    h('p', 'turn-sub', [setupSummaryNote(props)]),
+    buttonEl(COPY.startGame, props.onStart, { className: 'btn-primary btn-full', testId: 'btn-start' }),
+  );
   return h('section', 'setup-panel', nodes);
 }
 

@@ -2,6 +2,7 @@ export type Seat = 'P1' | 'P2';
 export type Stone = 1 | 2;
 export type CellValue = 0 | Stone;
 export type Level = 'easy' | 'medium' | 'hard';
+export type OpeningRule = 'basic' | 'swap2';
 
 export type Mode =
   | { readonly mode: 'cpu'; readonly difficulty: Level }
@@ -47,6 +48,7 @@ export type RecordV1 = Mode & {
   readonly schemaVersion: 1;
   readonly gameId: string;
   readonly revision: number;
+  readonly openingRule: OpeningRule;
   readonly opener: Seat;
   readonly seed: number;
   readonly events: readonly MoveEvent[];

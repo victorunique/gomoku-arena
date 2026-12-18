@@ -175,6 +175,7 @@ describe('rules and exact-five settlement (R-03 to R-07)', () => {
       schemaVersion: 1,
       gameId: 'full-draw',
       revision: drawEvents.length,
+      openingRule: 'swap2',
       mode: 'local',
       difficulty: null,
       opener: 'P1',

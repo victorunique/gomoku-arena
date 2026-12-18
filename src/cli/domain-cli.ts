@@ -10,6 +10,7 @@ function printHelp(): void {
     '  --moves "H8,I8,H9"      Comma-separated coordinates for S1 (and S5 after choose)',
     '  --add-two "G7,J9"       Optional Swap2 Add Two Stones (white, black)',
     '  --choose black|white    Colour choice in S2 or S4',
+    '  --opening basic|swap2   Opening rule (default: swap2)',
     '  --opener P1|P2          Initial opener (default: P1)',
     '  --help                  Show this help message',
   ].join('\n'));
@@ -80,12 +81,18 @@ function main(): void {
     return;
   }
   const opener = parseArg(args, '--opener') === 'P2' ? 'P2' : 'P1';
-  const initRec = createInitialRecord({ gameId: 'cli', mode: 'local', difficulty: null, opener, seed: 1 });
+  const openingRule = parseArg(args, '--opening') === 'basic' ? 'basic' : 'swap2';
+  const initRec = createInitialRecord({ gameId: 'cli', mode: 'local', difficulty: null, openingRule, opener, seed: 1 });
   const init = replayRecord(initRec);
   if (!init.ok) throw new Error(init.message);
 
   const movesArg = parseArg(args, '--moves');
   const allMoves = movesArg ? movesArg.split(',').map((s) => s.trim()).filter(Boolean) : [];
+  if (openingRule === 'basic') {
+    const state = applyCoords(initRec, init.position, allMoves);
+    console.log(formatPosition(state.record, state.position));
+    return;
+  }
   let state = applyCoords(initRec, init.position, allMoves.slice(0, 3));
   state = applyOptionalOpening(args, state);
   state = applyCoords(state.record, state.position, allMoves.slice(3));

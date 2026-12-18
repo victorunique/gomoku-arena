@@ -75,7 +75,7 @@ describe('application controller integration', () => {
     });
 
     await ctrl.init();
-    await ctrl.startNewGame({ mode: 'cpu', difficulty: 'hard' });
+    await ctrl.startNewGame({ mode: 'cpu', difficulty: 'hard' }, 'swap2');
 
     // P1 places 3 stones in S1
     await ctrl.placeStone(idx('H8'));
@@ -161,7 +161,7 @@ describe('application controller integration', () => {
     });
 
     await ctrl.init();
-    await ctrl.startNewGame({ mode: 'local', difficulty: null });
+    await ctrl.startNewGame({ mode: 'local', difficulty: null }, 'swap2');
 
     await ctrl.placeStone(idx('H8'));
     await ctrl.placeStone(idx('I8'));
@@ -215,6 +215,7 @@ describe('application controller integration', () => {
     await ctrl.init();
     ctrl.setSetupMode('local');
     ctrl.setSetupLevel('medium');
+    ctrl.setSetupOpening('swap2');
     await ctrl.startNewGame();
     await ctrl.placeStone(idx('H8'));
     await ctrl.placeStone(idx('I8'));
@@ -295,5 +296,63 @@ describe('application controller integration', () => {
     expect(ctrl.getState().screen).toBe('setup');
     await ctrl.confirmClearLocalData();
     ctrl.dispose();
+  });
+
+  it('supports Classic (basic) mode as default: Computer-first immediate move and Play Again keeps user choice', async () => {
+    const storage = createMemoryStorage();
+    const locks = createInMemoryLocks();
+    const engine = new FakeEnginePort();
+    let seq = 1;
+    const ctrl = createAppController({
+      storage,
+      locks,
+      engine,
+      sound: { playStone: () => undefined, playWin: () => undefined },
+      idGen: () => `id-${String(seq++)}`,
+      seedGen: () => 12,
+      now: () => 1000,
+      minObserveMs: 0,
+    });
+
+    await ctrl.init();
+    expect(ctrl.getState().setupOpening).toBe('basic');
+    expect(ctrl.getState().setupFirstPlayer).toBe('P1');
+
+    // User chooses Computer goes first (P2)
+    ctrl.setSetupFirstPlayer('P2');
+    await ctrl.startNewGame();
+
+    expect(ctrl.getState().record?.openingRule).toBe('basic');
+    expect(ctrl.getState().record?.opener).toBe('P2');
+    expect(ctrl.getState().position?.turn).toEqual({ phase: 'S5', actor: 'P2', stone: 1 });
+    expect(engine.requests.length).toBe(1);
+    expect(engine.requests[0]?.kind).toBe('MOVE');
+
+    // Computer plays H8 (112)
+    const req = engine.requests[0];
+    if (req) {
+      engine.emit({
+        protocol: 1,
+        gameId: req.gameId,
+        revision: req.revision,
+        requestId: req.requestId,
+        epoch: req.epoch,
+        phase: 'S5',
+        actor: 'P2',
+        kind: 'MOVE',
+        status: 'ok',
+        proposal: { type: 'PLACE', at: idx('H8'), stone: 1 },
+        depth: 1,
+        elapsedMs: 5,
+      });
+    }
+    await flush();
+    expect(ctrl.getState().position?.turn).toEqual({ phase: 'S5', actor: 'P1', stone: 2 });
+
+    // Resign -> Play Again keeps user's choice (Computer still P2 first!)
+    await ctrl.confirmResign();
+    await ctrl.playAgain();
+    expect(ctrl.getState().record?.openingRule).toBe('basic');
+    expect(ctrl.getState().record?.opener).toBe('P2');
   });
 });

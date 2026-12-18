@@ -44,11 +44,11 @@ export type ArenaViewData = {
   readonly cb: ArenaCallbacks;
 };
 
-function renderKicker(record: RecordV1, position: Position): HTMLElement {
+function renderKicker(record: RecordV1): HTMLElement {
   const modeStr =
     record.mode === 'cpu' ? `VS COMPUTER · ${levelLabel(record.difficulty).toUpperCase()}` : 'TWO PLAYERS';
-  const phaseStr = position.turn.phase !== 'S5' && position.turn.phase !== 'END' ? ' / SWAP2' : '';
-  return h('div', 'mode-kicker', [`${modeStr}${phaseStr}`]);
+  const styleStr = record.openingRule === 'swap2' ? ' / PRO · SWAP2' : ' / CLASSIC';
+  return h('div', 'mode-kicker', [`${modeStr}${styleStr}`]);
 }
 
 function thinkingHeading(phase: string): { title: string; sub: string } {
@@ -196,7 +196,7 @@ export function renderTurnHeader(data: ArenaViewData): HTMLElement {
   const { title, sub } = headingAndSubtitle(data);
   const heading = h('h1', 'turn-heading', [title]);
   heading.dataset['testid'] = 'turn-heading';
-  const nodes: Node[] = [renderKicker(data.record, position), heading, h('p', 'turn-sub', [sub])];
+  const nodes: Node[] = [renderKicker(data.record), heading, h('p', 'turn-sub', [sub])];
 
   if (position.turn.phase === 'S1' || position.turn.phase === 'S3') {
     const total = position.turn.phase === 'S1' ? 3 : 2;

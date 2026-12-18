@@ -296,10 +296,14 @@ export class AppShell {
       return renderSetupView({
         mode: state.setupMode,
         level: state.setupLevel,
+        opening: state.setupOpening,
+        firstPlayer: state.setupFirstPlayer,
         compact: this.layout === 'mobile' || this.layout === 'tablet-single',
         narrow: this.narrow,
         onModeChange: (m) => this.ctrl.setSetupMode(m),
         onLevelChange: (l) => this.ctrl.setSetupLevel(l),
+        onOpeningChange: (o) => this.ctrl.setSetupOpening(o),
+        onFirstPlayerChange: (s) => this.ctrl.setSetupFirstPlayer(s),
         onStart: () => void this.ctrl.startNewGame(),
       });
     }

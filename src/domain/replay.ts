@@ -5,6 +5,7 @@ import type {
   DomainErrorCode,
   Mode,
   MoveEvent,
+  OpeningRule,
   PlaceEvent,
   Position,
   RecordV1,
@@ -17,6 +18,7 @@ import type {
 
 export type InitialRecordInput = Mode & {
   readonly gameId: string;
+  readonly openingRule?: OpeningRule;
   readonly opener: Seat;
   readonly seed: number;
 };
@@ -26,6 +28,7 @@ export function createInitialRecord(input: InitialRecordInput): RecordV1 {
     schemaVersion: 1 as const,
     gameId: input.gameId,
     revision: 0,
+    openingRule: input.openingRule ?? 'swap2',
     opener: input.opener,
     seed: input.seed >>> 0,
     events: [] as readonly MoveEvent[],
@@ -37,7 +40,18 @@ export function createInitialRecord(input: InitialRecordInput): RecordV1 {
   return { ...base, mode: 'local', difficulty: null };
 }
 
-export function createInitialPosition(opener: Seat): Position {
+export function createInitialPosition(opener: Seat, openingRule: OpeningRule = 'swap2'): Position {
+  if (openingRule === 'basic') {
+    return {
+      board: createEmptyBoard(),
+      count: 0,
+      last: null,
+      black: opener,
+      white: otherSeat(opener),
+      turn: { phase: 'S5', actor: opener, stone: 1 },
+      overlineTriggered: false,
+    };
+  }
   return {
     board: createEmptyBoard(),
     count: 0,
@@ -178,7 +192,7 @@ export function applyEvent(
 }
 
 export function replayRecord(record: RecordV1): ReplayResult {
-  let position = createInitialPosition(record.opener);
+  let position = createInitialPosition(record.opener, record.openingRule);
   for (const event of record.events) {
     const stepped = stepPosition(position, record.opener, event);
     if (!stepped.ok) return stepped;
