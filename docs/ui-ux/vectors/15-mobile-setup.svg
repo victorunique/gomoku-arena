@@ -1,0 +1,86 @@
+<svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg"><title>Game setup on a phone</title>
+<defs>
+ <radialGradient id="stone0" cx=".28" cy=".21" r=".79"><stop stop-color="#404964"/><stop offset=".43" stop-color="#181D38"/><stop offset="1" stop-color="#050716"/></radialGradient>
+ <radialGradient id="stone1" cx=".32" cy=".2" r=".85"><stop stop-color="#FFFFFF"/><stop offset=".58" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D2DDF7"/></radialGradient>
+ <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#7989E5"/></pattern>
+ <linearGradient id="fade" x2="1" y2="1"><stop stop-color="#352DAA"/><stop offset=".6" stop-color="#1D2567"/><stop offset="1" stop-color="#10224B"/></linearGradient>
+ </defs>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F5F6FF" stroke="none" stroke-width="1" opacity="1"/>
+<g transform="translate(16 35) scale(0.77)">
+<circle cx="5" cy="12" r="5.1" fill="#4526B9" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="17" cy="0" r="5.1" fill="#171B42" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="29" cy="-12" r="5.1" fill="#4526B9" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="5" cy="0" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="17" cy="12" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="17" cy="-12" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="29" cy="0" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<text x="47" y="8" fill="#171B42" text-anchor="start" font-size="24" font-family="DM Sans" font-weight="700" letter-spacing="-1.05" font-style="normal">Gomoku</text>
+<text x="145" y="8" fill="#4526B9" text-anchor="start" font-size="24" font-family="DM Sans" font-weight="700" letter-spacing="-1.05" font-style="normal">Arena</text>
+</g>
+<g transform="translate(260.5 25.5) scale(0.7916666666666666)">
+<path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1 -20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17v.2" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(304.5 25.5) scale(0.7916666666666666)">
+<path d="M2 9h4l5 -4v14l-5 -4H2ZM16 9l6 6M22 9l-6 6" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(348.5 25.5) scale(0.7916666666666666)">
+<path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M16 68L374 68" fill="none" stroke="#D0D9F4" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<text x="16" y="126" fill="#171B42" text-anchor="start" font-size="35" font-family="DM Sans" font-weight="700" letter-spacing="-1.4" font-style="normal">Five in a row</text>
+<text x="16" y="162" fill="#4E5981" text-anchor="start" font-size="16" font-family="Inter" font-weight="400" letter-spacing="0" font-style="normal">Make exactly five. A longer line won’t win.</text>
+<rect x="16" y="190" width="358" height="112" rx="18" fill="url(#fade)" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="105" cy="269.7" r="17" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="105" cy="268" r="17" fill="url(#stone0)" stroke="#AAB5F6" stroke-width="1.35" opacity="1"/>
+<circle cx="105" cy="268" r="18" fill="none" stroke="#37F4ED" stroke-width="1.9" opacity="1"/>
+<circle cx="150" cy="258.7" r="17" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="150" cy="257" r="17" fill="url(#stone0)" stroke="#AAB5F6" stroke-width="1.35" opacity="1"/>
+<circle cx="150" cy="257" r="18" fill="none" stroke="#37F4ED" stroke-width="1.9" opacity="1"/>
+<circle cx="195" cy="247.7" r="17" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="195" cy="246" r="17" fill="url(#stone0)" stroke="#AAB5F6" stroke-width="1.35" opacity="1"/>
+<circle cx="195" cy="246" r="18" fill="none" stroke="#37F4ED" stroke-width="1.9" opacity="1"/>
+<circle cx="240" cy="236.7" r="17" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="240" cy="235" r="17" fill="url(#stone0)" stroke="#AAB5F6" stroke-width="1.35" opacity="1"/>
+<circle cx="240" cy="235" r="18" fill="none" stroke="#37F4ED" stroke-width="1.9" opacity="1"/>
+<circle cx="285" cy="225.7" r="17" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="285" cy="224" r="17" fill="url(#stone0)" stroke="#AAB5F6" stroke-width="1.35" opacity="1"/>
+<circle cx="285" cy="224" r="18" fill="none" stroke="#37F4ED" stroke-width="1.9" opacity="1"/>
+<path d="M105 268L285 224" fill="none" stroke="#37F4ED" stroke-width="2.7" opacity="1" stroke-linecap="round"/>
+<path d="M60 227q16 0 16 -16q0 16 16 16q-16 0 -16 16q0 -16 -16 -16" fill="#F5F6FF" stroke="none" stroke-width="1" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 262q10 0 10 -10q0 10 10 10q-10 0 -10 10q0 -10 -10 -10" fill="#37F4ED" stroke="none" stroke-width="1" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="353" fill="#171B42" text-anchor="start" font-size="21" font-family="Inter" font-weight="700" letter-spacing="-0.6" font-style="normal">Choose who to play</text>
+<rect x="16" y="377" width="358" height="63" rx="12" fill="#E8E4FF" stroke="#4526B9" stroke-width="1.7" opacity="1"/>
+<g transform="translate(37.0 397.0) scale(0.9166666666666666)">
+<path d="M3 4H21V17H3ZM12 17v4M8 21h8" fill="none" stroke="#4526B9" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="75" y="414" fill="#171B42" text-anchor="start" font-size="17" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Play vs Computer</text>
+<circle cx="343" cy="408" r="10" fill="#4526B9" stroke="#4526B9" stroke-width="1.4" opacity="1"/>
+<g transform="translate(336.0 401.0) scale(0.5833333333333334)">
+<path d="M4 12l5 5 11 -11" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="16" y="453" width="358" height="63" rx="12" fill="#FFFFFF" stroke="#6474A4" stroke-width="1" opacity="1"/>
+<g transform="translate(37.0 473.0) scale(0.9166666666666666)">
+<path d="M12 9a4 4 0 1 1 -8 0 4 4 0 1 1 8 0M1 20q0 -5 7 -5t7 5M16 5q6 4 0 8M18 15q5 1 5 5" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="75" y="490" fill="#171B42" text-anchor="start" font-size="17" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Two Players</text>
+<circle cx="343" cy="484" r="10" fill="#FFFFFF" stroke="#6474A4" stroke-width="1.4" opacity="1"/>
+<text x="16" y="570" fill="#171B42" text-anchor="start" font-size="17" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Difficulty</text>
+<rect x="16" y="592" width="114" height="49" rx="12" fill="#E8E4FF" stroke="#4526B9" stroke-width="1" opacity="1"/>
+<g transform="translate(42.373828125 607.5) scale(0.75)">
+<path d="M4 12l5 5 11 -11" fill="none" stroke="#4526B9" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="86.0" y="621.825" fill="#4526B9" text-anchor="middle" font-size="15" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Easy</text>
+<rect x="138" y="592" width="114" height="49" rx="12" fill="#FFFFFF" stroke="#6474A4" stroke-width="1" opacity="1"/>
+<text x="195.0" y="621.825" fill="#171B42" text-anchor="middle" font-size="15" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Medium</text>
+<rect x="260" y="592" width="114" height="49" rx="12" fill="#FFFFFF" stroke="#6474A4" stroke-width="1" opacity="1"/>
+<text x="317.0" y="621.825" fill="#171B42" text-anchor="middle" font-size="15" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Hard</text>
+<g transform="translate(17.0 684.0) scale(0.75)">
+<path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1 -20 0M12 11v6M12 7v.5" fill="none" stroke="#4E5981" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="46" y="697" fill="#171B42" text-anchor="start" font-size="16" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Swap2 opening</text>
+<text x="46" y="722" fill="#4E5981" text-anchor="start" font-size="15" font-family="Inter" font-weight="400" letter-spacing="0" font-style="normal">You place three stones first.</text>
+<rect x="16" y="758" width="358" height="58" rx="12" fill="#4526B9" stroke="#4526B9" stroke-width="1" opacity="1"/>
+<g transform="translate(132.7165625 778.0) scale(0.75)">
+<path d="M4 12H20m-7 -7 7 7 -7 7" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="208.0" y="793.39" fill="#FFFFFF" text-anchor="middle" font-size="18" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Start Game</text></svg>

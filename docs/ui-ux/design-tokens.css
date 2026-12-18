@@ -1,0 +1,42 @@
+/* Gomoku Arena GA 1.0 */
+:root, [data-theme="light"] {
+  --page: #F5F6FF;
+  --ink: #171B42;
+  --board: #D7E1FC;
+  --line: #126278;
+  --action: #4526B9;
+  --on-action: #FFFFFF;
+  --surface: #FFFFFF;
+  --muted: #4E5981;
+  --control-border: #6474A4;
+  --selection: #E8E4FF;
+  --danger: #B11A43;
+}
+[data-theme="dark"] {
+  --page: #0D102B;
+  --ink: #F5F6FF;
+  --board: #252D57;
+  --line: #8F9CD8;
+  --action: #37F4ED;
+  --on-action: #0D102B;
+  --surface: #181E43;
+  --muted: #B6BFEB;
+  --control-border: #8295D0;
+  --selection: #103846;
+  --danger: #FF97AB;
+}
+:root {
+  --stone-black: #050716;
+  --stone-white: #FFFFFF;
+  --stone-dark-rim: #AAB5F6;
+  --stone-light-rim: #334584;
+  --hit-min: 44px;
+  --grid-zoom-min: 32px;
+  --button-radius: 12px;
+  --board-radius: 16px;
+  --stone-duration: 120ms;
+  --win-duration: 360ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --stone-duration: 0ms; --win-duration: 0ms; }
+}

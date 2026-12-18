@@ -1,0 +1,99 @@
+<svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg"><title>Swap2 · Player 2 adds a black stone</title>
+<defs>
+ <radialGradient id="stone0" cx=".28" cy=".21" r=".79"><stop stop-color="#404964"/><stop offset=".43" stop-color="#181D38"/><stop offset="1" stop-color="#050716"/></radialGradient>
+ <radialGradient id="stone1" cx=".32" cy=".2" r=".85"><stop stop-color="#FFFFFF"/><stop offset=".58" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D2DDF7"/></radialGradient>
+ <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#7989E5"/></pattern>
+ <linearGradient id="fade" x2="1" y2="1"><stop stop-color="#352DAA"/><stop offset=".6" stop-color="#1D2567"/><stop offset="1" stop-color="#10224B"/></linearGradient>
+ </defs>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F5F6FF" stroke="none" stroke-width="1" opacity="1"/>
+<g transform="translate(16 35) scale(0.77)">
+<circle cx="5" cy="12" r="5.1" fill="#4526B9" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="17" cy="0" r="5.1" fill="#171B42" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="29" cy="-12" r="5.1" fill="#4526B9" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="5" cy="0" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="17" cy="12" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="17" cy="-12" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="29" cy="0" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<text x="47" y="8" fill="#171B42" text-anchor="start" font-size="24" font-family="DM Sans" font-weight="700" letter-spacing="-1.05" font-style="normal">Gomoku</text>
+<text x="145" y="8" fill="#4526B9" text-anchor="start" font-size="24" font-family="DM Sans" font-weight="700" letter-spacing="-1.05" font-style="normal">Arena</text>
+</g>
+<g transform="translate(260.5 25.5) scale(0.7916666666666666)">
+<path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1 -20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17v.2" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(304.5 25.5) scale(0.7916666666666666)">
+<path d="M2 9h4l5 -4v14l-5 -4H2ZM16 9l6 6M22 9l-6 6" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(348.5 25.5) scale(0.7916666666666666)">
+<path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M16 68L374 68" fill="none" stroke="#D0D9F4" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<text x="16" y="105" fill="#4E5981" text-anchor="start" font-size="12" font-family="Inter" font-weight="700" letter-spacing="1.5" font-style="normal">SWAP2     /     PLAYER 2</text>
+<text x="16" y="152" fill="#171B42" text-anchor="start" font-size="28" font-family="DM Sans" font-weight="700" letter-spacing="-1" font-style="normal">Place a black stone.</text>
+<text x="16" y="209" fill="#4E5981" text-anchor="start" font-size="16" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Adding stones · 2 of 2</text>
+<g transform="translate(285.0 195.0) scale(0.75)">
+<path d="M16.5 16.5 22 22M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1 -15 0M7 10.5h7M10.5 7v7" fill="none" stroke="#4526B9" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="309" y="209" fill="#4526B9" text-anchor="start" font-size="14" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Zoom in</text>
+<g id="board" transform="translate(16 236)" >
+<rect x="0" y="5" width="358" height="358" rx="16" fill="#0D102B" stroke="none" stroke-width="1" opacity="0.12"/>
+<rect x="0" y="0" width="358" height="358" rx="16" fill="#D7E1FC" stroke="none" stroke-width="1" opacity="1"/>
+<clipPath id="boardclip"><rect width="358" height="358" rx="16"/></clipPath><g clip-path="url(#boardclip)">
+<path d="M11.933333333333334 11.933333333333334L11.933333333333334 346.06666666666666" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 11.933333333333334L346.06666666666666 11.933333333333334" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<path d="M35.8 11.933333333333334L35.8 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 35.8L346.06666666666666 35.8" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M59.66666666666667 11.933333333333334L59.66666666666667 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 59.66666666666667L346.06666666666666 59.66666666666667" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M83.53333333333333 11.933333333333334L83.53333333333333 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 83.53333333333333L346.06666666666666 83.53333333333333" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M107.4 11.933333333333334L107.4 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 107.4L346.06666666666666 107.4" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M131.26666666666668 11.933333333333334L131.26666666666668 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 131.26666666666668L346.06666666666666 131.26666666666668" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M155.13333333333333 11.933333333333334L155.13333333333333 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 155.13333333333333L346.06666666666666 155.13333333333333" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M179.0 11.933333333333334L179.0 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 179.0L346.06666666666666 179.0" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M202.86666666666667 11.933333333333334L202.86666666666667 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 202.86666666666667L346.06666666666666 202.86666666666667" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M226.73333333333335 11.933333333333334L226.73333333333335 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 226.73333333333335L346.06666666666666 226.73333333333335" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M250.6 11.933333333333334L250.6 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 250.6L346.06666666666666 250.6" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M274.4666666666667 11.933333333333334L274.4666666666667 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 274.4666666666667L346.06666666666666 274.4666666666667" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M298.3333333333333 11.933333333333334L298.3333333333333 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 298.3333333333333L346.06666666666666 298.3333333333333" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M322.2 11.933333333333334L322.2 346.06666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 322.2L346.06666666666666 322.2" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M346.06666666666666 11.933333333333334L346.06666666666666 346.06666666666666" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<path d="M11.933333333333334 346.06666666666666L346.06666666666666 346.06666666666666" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<circle cx="83.53333333333333" cy="274.4666666666667" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="83.53333333333333" cy="83.53333333333333" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="179.0" cy="179.0" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="274.4666666666667" cy="274.4666666666667" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="274.4666666666667" cy="83.53333333333333" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="179.0" cy="180.01433333333333" r="10.143333333333333" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="179.0" cy="179.0" r="10.143333333333333" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="179.0" cy="156.14766666666665" r="10.143333333333333" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="179.0" cy="155.13333333333333" r="10.143333333333333" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="202.86666666666667" cy="180.01433333333333" r="10.143333333333333" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="202.86666666666667" cy="179.0" r="10.143333333333333" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="155.13333333333333" cy="203.881" r="10.143333333333333" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="155.13333333333333" cy="202.86666666666667" r="10.143333333333333" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="155.13333333333333" cy="202.86666666666667" r="3.3472999999999997" fill="none" stroke="#0D102B" stroke-width="1.65" opacity="1"/>
+</g>
+</g>
+<text x="16" y="636" fill="#171B42" text-anchor="start" font-size="19" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">One more stone</text>
+<text x="16" y="671" fill="#4E5981" text-anchor="start" font-size="16" font-family="Inter" font-weight="400" letter-spacing="0" font-style="normal">After this move, Player 1 will choose</text>
+<text x="16" y="694" fill="#4E5981" text-anchor="start" font-size="16" font-family="Inter" font-weight="400" letter-spacing="0" font-style="normal">which colour to play.</text>
+<rect x="16" y="770" width="172" height="51" rx="12" fill="#FFFFFF" stroke="#6474A4" stroke-width="1" opacity="1"/>
+<g transform="translate(69.515234375 786.5) scale(0.75)">
+<path d="M9 5 3 11l6 6M4 11h10q7 0 7 8" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="115.0" y="800.825" fill="#171B42" text-anchor="middle" font-size="15" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Undo</text>
+<rect x="202" y="770" width="172" height="51" rx="12" fill="#FFFFFF" stroke="#6474A4" stroke-width="1" opacity="1"/>
+<g transform="translate(235.46796875 786.5) scale(0.75)">
+<path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="301.0" y="800.825" fill="#171B42" text-anchor="middle" font-size="15" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">New Game</text></svg>

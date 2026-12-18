@@ -1,0 +1,227 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--page);
+  background-image: radial-gradient(var(--dot-pattern) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 20px;
+}
+
+.app-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-accent {
+  color: var(--action);
+}
+
+/* Setup & Resume screens */
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 413px);
+  gap: 36px;
+  align-items: center;
+  margin: auto 0;
+  padding: 12px 0;
+}
+
+.resume-wrap {
+  max-width: 440px;
+  width: 100%;
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Arena layouts driven by data-layout attribute */
+.arena {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  flex: 1;
+}
+
+.arena[data-layout="desktop"] {
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 26vw, 320px);
+  align-items: center;
+}
+
+.arena[data-layout="tablet-two-col"] {
+  grid-template-columns: minmax(420px, 1fr) 240px;
+  align-items: center;
+}
+
+.arena[data-layout="tablet-single"],
+.arena[data-layout="mobile"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.arena[data-layout="compact-landscape"] {
+  grid-template-columns: auto minmax(192px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.arena-board-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.arena-panel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Mobile & narrow overrides */
+.app-shell[data-layout="mobile"] {
+  padding: 0 16px 20px;
+}
+
+.app-shell[data-narrow="true"] {
+  padding: 0 12px 16px;
+}
+
+.app-shell[data-layout="mobile"] .app-bar,
+.app-shell[data-layout="tablet-single"] .app-bar {
+  margin-bottom: 12px;
+  padding: 10px 0;
+}
+
+.app-shell[data-layout="mobile"] .setup-grid,
+.app-shell[data-layout="tablet-single"] .setup-grid,
+.app-shell[data-layout="compact-landscape"] .setup-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.app-shell[data-layout="compact-landscape"] {
+  padding: 10px 16px 14px;
+}
+
+.app-shell[data-layout="compact-landscape"] .app-bar {
+  display: none;
+}
+
+.compact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.board-stage {
+  position: relative;
+  border-radius: var(--board-radius);
+  background: var(--board);
+  border: 2px solid var(--board-frame);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.board-stage[data-zoomed="true"] {
+  touch-action: none;
+}
+
+.board-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.board-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  pointer-events: none;
+}
+
+.board-row {
+  display: contents;
+}
+
+.board-cell {
+  background: transparent;
+  border: none;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  pointer-events: none;
+}

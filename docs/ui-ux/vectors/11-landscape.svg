@@ -1,0 +1,127 @@
+<svg width="667" height="375" viewBox="0 0 667 375" xmlns="http://www.w3.org/2000/svg"><title>Short landscape · Black to play</title>
+<defs>
+ <radialGradient id="stone0" cx=".28" cy=".21" r=".79"><stop stop-color="#404964"/><stop offset=".43" stop-color="#181D38"/><stop offset="1" stop-color="#050716"/></radialGradient>
+ <radialGradient id="stone1" cx=".32" cy=".2" r=".85"><stop stop-color="#FFFFFF"/><stop offset=".58" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D2DDF7"/></radialGradient>
+ <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#7989E5"/></pattern>
+ <linearGradient id="fade" x2="1" y2="1"><stop stop-color="#352DAA"/><stop offset=".6" stop-color="#1D2567"/><stop offset="1" stop-color="#10224B"/></linearGradient>
+ </defs>
+<rect x="0" y="0" width="667" height="375" rx="0" fill="#F5F6FF" stroke="none" stroke-width="1" opacity="1"/>
+<g id="board" transform="translate(16 19)" >
+<rect x="0" y="5" width="337" height="337" rx="16" fill="#0D102B" stroke="none" stroke-width="1" opacity="0.12"/>
+<rect x="0" y="0" width="337" height="337" rx="16" fill="#D7E1FC" stroke="none" stroke-width="1" opacity="1"/>
+<clipPath id="boardclip"><rect width="337" height="337" rx="16"/></clipPath><g clip-path="url(#boardclip)">
+<path d="M11.233333333333333 11.233333333333333L11.233333333333333 325.76666666666665" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 11.233333333333333L325.76666666666665 11.233333333333333" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<path d="M33.699999999999996 11.233333333333333L33.699999999999996 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 33.699999999999996L325.76666666666665 33.699999999999996" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M56.166666666666664 11.233333333333333L56.166666666666664 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 56.166666666666664L325.76666666666665 56.166666666666664" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M78.63333333333333 11.233333333333333L78.63333333333333 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 78.63333333333333L325.76666666666665 78.63333333333333" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M101.1 11.233333333333333L101.1 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 101.1L325.76666666666665 101.1" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M123.56666666666666 11.233333333333333L123.56666666666666 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 123.56666666666666L325.76666666666665 123.56666666666666" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M146.03333333333333 11.233333333333333L146.03333333333333 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 146.03333333333333L325.76666666666665 146.03333333333333" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M168.5 11.233333333333333L168.5 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 168.5L325.76666666666665 168.5" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M190.96666666666664 11.233333333333333L190.96666666666664 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 190.96666666666664L325.76666666666665 190.96666666666664" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M213.4333333333333 11.233333333333333L213.4333333333333 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 213.4333333333333L325.76666666666665 213.4333333333333" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M235.89999999999998 11.233333333333333L235.89999999999998 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 235.89999999999998L325.76666666666665 235.89999999999998" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M258.3666666666667 11.233333333333333L258.3666666666667 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 258.3666666666667L325.76666666666665 258.3666666666667" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M280.8333333333333 11.233333333333333L280.8333333333333 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 280.8333333333333L325.76666666666665 280.8333333333333" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M303.29999999999995 11.233333333333333L303.29999999999995 325.76666666666665" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 303.29999999999995L325.76666666666665 303.29999999999995" fill="none" stroke="#126278" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M325.76666666666665 11.233333333333333L325.76666666666665 325.76666666666665" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<path d="M11.233333333333333 325.76666666666665L325.76666666666665 325.76666666666665" fill="none" stroke="#126278" stroke-width="1.32" opacity="1" stroke-linecap="round"/>
+<circle cx="78.63333333333333" cy="258.3666666666667" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="78.63333333333333" cy="78.63333333333333" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="168.5" cy="168.5" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="258.3666666666667" cy="258.3666666666667" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="258.3666666666667" cy="78.63333333333333" r="2.4" fill="#126278" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="168.5" cy="169.45483333333334" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="168.5" cy="168.5" r="9.548333333333332" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="146.03333333333333" cy="191.92149999999998" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="146.03333333333333" cy="190.96666666666664" r="9.548333333333332" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="123.56666666666666" cy="214.38816666666665" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="123.56666666666666" cy="213.4333333333333" r="9.548333333333332" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="190.96666666666664" cy="146.98816666666667" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="190.96666666666664" cy="146.03333333333333" r="9.548333333333332" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="123.56666666666666" cy="169.45483333333334" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="123.56666666666666" cy="168.5" r="9.548333333333332" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="190.96666666666664" cy="191.92149999999998" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="190.96666666666664" cy="190.96666666666664" r="9.548333333333332" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="168.5" cy="236.85483333333332" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="168.5" cy="235.89999999999998" r="9.548333333333332" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<circle cx="190.96666666666664" cy="169.45483333333334" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="190.96666666666664" cy="168.5" r="9.548333333333332" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="168.5" cy="146.98816666666667" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="168.5" cy="146.03333333333333" r="9.548333333333332" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="146.03333333333333" cy="169.45483333333334" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="146.03333333333333" cy="168.5" r="9.548333333333332" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="123.56666666666666" cy="191.92149999999998" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="123.56666666666666" cy="190.96666666666664" r="9.548333333333332" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="146.03333333333333" cy="214.38816666666665" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="146.03333333333333" cy="213.4333333333333" r="9.548333333333332" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="213.4333333333333" cy="169.45483333333334" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="213.4333333333333" cy="168.5" r="9.548333333333332" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="101.1" cy="236.85483333333332" r="9.548333333333332" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="101.1" cy="235.89999999999998" r="9.548333333333332" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<circle cx="101.1" cy="235.89999999999998" r="3.15095" fill="none" stroke="#0D102B" stroke-width="1.65" opacity="1"/>
+</g>
+</g>
+<g id="compact" transform="translate(369 0)" >
+<g transform="translate(0 37) scale(0.7)">
+<circle cx="5" cy="12" r="5.1" fill="#4526B9" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="17" cy="0" r="5.1" fill="#171B42" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="29" cy="-12" r="5.1" fill="#4526B9" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="5" cy="0" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="17" cy="12" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="17" cy="-12" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<circle cx="29" cy="0" r="3" fill="#171B42" stroke="none" stroke-width="1" opacity="0.65"/>
+<text x="47" y="8" fill="#171B42" text-anchor="start" font-size="24" font-family="DM Sans" font-weight="700" letter-spacing="-1.05" font-style="normal">Gomoku</text>
+<text x="145" y="8" fill="#4526B9" text-anchor="start" font-size="24" font-family="DM Sans" font-weight="700" letter-spacing="-1.05" font-style="normal">Arena</text>
+</g>
+<g transform="translate(205.0 27.0) scale(0.8333333333333334)">
+<path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1 -20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17v.2" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(250.0 27.0) scale(0.8333333333333334)">
+<path d="M4 12h.2M12 12h.2M20 12h.2" fill="none" stroke="#171B42" stroke-width="3.8" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M0 71L282 71" fill="none" stroke="#D0D9F4" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<text x="0" y="119" fill="#171B42" text-anchor="start" font-size="28" font-family="DM Sans" font-weight="700" letter-spacing="-1" font-style="normal">Your turn</text>
+<circle cx="11" cy="154.9" r="9" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="11" cy="154" r="9" fill="url(#stone0)" stroke="#050716" stroke-width="1.1" opacity="1"/>
+<text x="29" y="159" fill="#171B42" text-anchor="start" font-size="15" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">You</text>
+<circle cx="100" cy="154.9" r="9" fill="#090E33" stroke="none" stroke-width="1" opacity="0.25"/>
+<circle cx="100" cy="154" r="9" fill="url(#stone1)" stroke="#334584" stroke-width="1.1" opacity="1"/>
+<text x="118" y="159" fill="#171B42" text-anchor="start" font-size="15" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Computer</text>
+<text x="281" y="159" fill="#4E5981" text-anchor="end" font-size="14" font-family="Inter" font-weight="700" letter-spacing="0" font-style="normal">Easy</text>
+<text x="0" y="212" fill="#4E5981" text-anchor="start" font-size="16" font-family="Inter" font-weight="400" letter-spacing="0" font-style="normal">Place a black stone.</text>
+<rect x="0" y="243" width="135" height="49" rx="12" fill="#FFFFFF" stroke="#6474A4" stroke-width="1" opacity="1"/>
+<g transform="translate(35.015234375 258.5) scale(0.75)">
+<path d="M9 5 3 11l6 6M4 11h10q7 0 7 8" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="80.5" y="272.825" fill="#171B42" text-anchor="middle" font-size="15" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Undo</text>
+<rect x="147" y="243" width="135" height="49" rx="12" fill="#FFFFFF" stroke="#6474A4" stroke-width="1" opacity="1"/>
+<g transform="translate(186.449609375 258.5) scale(0.75)">
+<path d="M10 3Q10 10 3 11Q10 12 10 20Q11 12 18 11Q11 10 10 3ZM19 2v5M16.5 4.5h5" fill="none" stroke="#171B42" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="227.5" y="272.825" fill="#171B42" text-anchor="middle" font-size="15" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Hint</text>
+<rect x="0" y="306" width="135" height="47" rx="12" fill="none" stroke="none" stroke-width="1" opacity="1"/>
+<g transform="translate(26.96484375 320.5) scale(0.75)">
+<path d="M16.5 16.5 22 22M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1 -15 0M7 10.5h7M10.5 7v7" fill="none" stroke="#4E5981" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="80.5" y="334.47" fill="#4E5981" text-anchor="middle" font-size="14" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">Zoom in</text>
+<rect x="147" y="306" width="135" height="47" rx="12" fill="none" stroke="none" stroke-width="1" opacity="1"/>
+<g transform="translate(164.60343749999998 320.5) scale(0.75)">
+<path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" fill="none" stroke="#4E5981" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="227.5" y="334.47" fill="#4E5981" text-anchor="middle" font-size="14" font-family="Inter" font-weight="700" letter-spacing="-0.2" font-style="normal">New Game</text>
+</g></svg>
