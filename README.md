@@ -79,17 +79,23 @@ npm run test:a11y
 
 Gomoku Arena builds to a static directory (`dist/`). Deploy `dist/` to any HTTPS static host (Cloudflare Pages, GitHub Pages, Netlify, Nginx, S3 + CloudFront).
 
-Recommended HTTP security headers (see `docs/TDD.md` §14.2):
+### Cloudflare Pages
+
+- **Build command**: `npm run build`
+- **Build output directory**: `dist`
+- **Node version**: `NODE_VERSION=20` (or `>=20`)
+- **Custom domain**: `https://gomoku.maxithome.com`
+- **Headers & caching**: Configured via [public/_headers](public/_headers) (automatically copied to `dist/_headers` during `vite build`), matching `docs/TDD.md` §14.2:
 
 ```text
-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self' blob:; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self' blob:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
 Referrer-Policy: no-referrer
 X-Content-Type-Options: nosniff
 Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
 
-- `index.html`: `Cache-Control: no-cache`
-- Hashed assets in `assets/`: `Cache-Control: public, max-age=31536000, immutable`
+- `/index.html`: `Cache-Control: no-cache`
+- `/assets/*`: `Cache-Control: public, max-age=31536000, immutable`
 
 ## Usage Examples
 
