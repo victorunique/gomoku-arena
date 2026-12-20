@@ -10,8 +10,8 @@ body {
   padding: 0;
   min-height: 100%;
   background-color: var(--page);
-  background-image: radial-gradient(var(--dot-pattern) 1.25px, transparent 1.25px);
-  background-size: 20px 20px;
+  background-image: radial-gradient(var(--page-dot) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -55,7 +55,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 2px solid var(--divider);
   margin-bottom: 20px;
 }
 
@@ -69,8 +69,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
@@ -83,17 +83,22 @@ body {
 /* Setup & Resume screens */
 .setup-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 413px);
-  gap: 36px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 430px);
+  gap: 32px;
   align-items: center;
   margin: auto 0;
-  padding: 12px 0;
+  padding: 8px 0;
 }
 
 .resume-wrap {
   max-width: 440px;
   width: 100%;
   margin: 16px auto;
+  padding: 24px;
+  border-radius: var(--dialog-radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  border: 2px solid var(--divider);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -108,12 +113,12 @@ body {
 }
 
 .arena[data-layout="desktop"] {
-  grid-template-columns: minmax(0, 1fr) clamp(280px, 26vw, 320px);
+  grid-template-columns: minmax(0, 1fr) clamp(290px, 27vw, 336px);
   align-items: center;
 }
 
 .arena[data-layout="tablet-two-col"] {
-  grid-template-columns: minmax(420px, 1fr) 240px;
+  grid-template-columns: minmax(420px, 1fr) 252px;
   align-items: center;
 }
 
@@ -124,7 +129,7 @@ body {
 }
 
 .arena[data-layout="compact-landscape"] {
-  grid-template-columns: auto minmax(192px, 1fr);
+  grid-template-columns: auto minmax(200px, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -143,6 +148,11 @@ body {
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  background: var(--surface);
+  padding: 20px;
+  border-radius: var(--dialog-radius);
+  border: 2px solid var(--divider);
+  box-shadow: var(--card-shadow);
 }
 
 /* Mobile & narrow overrides */
@@ -164,7 +174,7 @@ body {
 .app-shell[data-layout="tablet-single"] .setup-grid,
 .app-shell[data-layout="compact-landscape"] .setup-grid {
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
 .app-shell[data-layout="compact-landscape"] {
@@ -175,19 +185,36 @@ body {
   display: none;
 }
 
+.app-shell[data-layout="compact-landscape"] .arena-panel-col {
+  padding: 14px;
+  gap: 10px;
+}
+
 .compact-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 2px solid var(--divider);
+}
+
+.compact-header .brand {
+  font-size: 15px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.compact-header .app-bar-actions {
+  gap: 4px;
 }
 
 .board-stage {
   position: relative;
   border-radius: var(--board-radius);
   background: var(--board);
-  border: 2px solid var(--board-frame);
+  border: 5px solid var(--board-frame);
+  box-shadow: 0 10px 26px rgba(107, 68, 42, 0.22), 0 0 0 6px var(--surface);
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -220,6 +247,12 @@ body {
 .board-cell {
   background: transparent;
   border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   padding: 0;
   outline: none;

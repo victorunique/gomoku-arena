@@ -9,7 +9,7 @@ Gomoku Arena is a pure client-side browser game implementing international **RIF
   - **Classic (Default)**: Kid-friendly immediate start. In Play vs Computer, choose **You (Black)** or **Computer (Black)** to go first and play right away (`Play Again` preserves your first-move preference). In Two Players, Player 1 starts as Black.
   - **Pro (Swap2)**: International RIF Gomoku Swap2 opening (place 3 stones -> opponent chooses Black, White, or Add Two Stones -> opener chooses colour -> White plays next; `Play Again` alternates opener).
 - **Ruleset**: 15x15 intersections (`A1` bottom-left to `O15` top-right, centre `H8`), exact five-in-a-row wins, overlines (6+) continue play, no Renju forbidden moves.
-- **UI & Accessibility**: British English (`en-GB`) interface, Light and Dark arcade themes (following system preference with manual override), WCAG 2.2 AA contrast and target sizes, WAI-ARIA Grid Pattern with roving `tabindex`, touch tap-to-preview + tap-to-confirm, zoom and 4-way pan for small screens, and synthesized Web Audio feedback (muted by default).
+- **UI & Accessibility**: British English (`en-GB`) interface, single sunlit honey-wood & playful toybox palette (warm wooden board, glossy 3D stones with coral-red last-move dot, chunky tactile pill controls), WCAG 2.2 AA contrast and target sizes, WAI-ARIA Grid Pattern with roving `tabindex`, touch tap-to-preview + tap-to-confirm, zoom and 4-way pan for small screens, and synthesized Web Audio feedback (muted by default).
 - **Offline & Persistence**: Inline Web Worker bundled into the main static output so the game continues offline after initial load. Unfinished games and preferences persist in `localStorage` coordinated via Web Locks (`gomoku-arena:write`) for cross-tab safety.
 
 ## Architecture Overview
@@ -106,7 +106,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 1. Open the app (`npm run dev` or `npm run preview`).
 2. Select **Play vs Computer** (Easy / Medium / Hard) or **Two Players**.
 3. Choose **Classic** (default - pick `You (Black)` or `Computer (Black)` as first move in CPU mode and play immediately) or **Pro (Swap2)** (tournament Swap2 opening), then click **Start Game**.
-4. Use **Undo**, **Hint**, **Zoom in**, **Sound**, **Light/Dark mode**, **How to Play**, and **More** (Offer Draw, Resign, Clear Local Data).
+4. Use **Undo**, **Hint**, **Zoom in**, **Sound**, **How to Play**, and **More** (Offer Draw, Resign, Clear Local Data).
 5. Keyboard controls: `Tab` into the board, Arrow keys to navigate intersections, `Enter` or `Space` to place, `Esc` to cancel preview or close dialogs.
 
 ### Standalone CLI Tools

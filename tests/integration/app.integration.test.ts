@@ -196,7 +196,7 @@ describe('application controller integration', () => {
     expect(ctrl.getState().record?.opener).toBe('P2');
   });
 
-  it('covers Hint, Draw offer (local & CPU), theme/sound, resume, conflict reload, lifecycle, and clear data', async () => {
+  it('covers Hint, Draw offer (local & CPU), sound, resume, conflict reload, lifecycle, and clear data', async () => {
     const storage = createMemoryStorage();
     const locks = createInMemoryLocks();
     const engine = new FakeEnginePort();
@@ -262,9 +262,7 @@ describe('application controller integration', () => {
     await ctrl.respondDrawOffer(true);
     expect(ctrl.getState().position?.turn).toEqual({ phase: 'END', outcome: { kind: 'agreement' } });
 
-    // Theme, sound, lifecycle, retry, leave, resume, conflict reload, clear data
-    await ctrl.setTheme('dark');
-    expect(ctrl.getState().prefs.theme).toBe('dark');
+    // Sound, lifecycle, retry, leave, resume, conflict reload, clear data
     await ctrl.toggleSound();
     expect(ctrl.getState().prefs.sound).toBe(true);
 

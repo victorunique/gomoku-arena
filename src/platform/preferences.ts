@@ -3,11 +3,8 @@ import { WRITE_LOCK_NAME, type LockProvider } from './locks';
 
 export const PREFS_KEY = 'gomoku-arena:preferences';
 
-export type ThemePreference = 'system' | 'light' | 'dark';
-
 export type PreferencesV1 = {
   readonly schemaVersion: 1;
-  readonly theme: ThemePreference;
   readonly sound: boolean;
   readonly lastMode: 'cpu' | 'local';
   readonly lastLevel: Level;
@@ -17,7 +14,6 @@ export type PreferencesV1 = {
 
 export const DEFAULT_PREFERENCES: PreferencesV1 = {
   schemaVersion: 1,
-  theme: 'system',
   sound: false,
   lastMode: 'cpu',
   lastLevel: 'easy',
@@ -33,10 +29,6 @@ export type StorageLike = StorageReader & {
   setItem(key: string, value: string): void;
   removeItem(key: string): void;
 };
-
-function parseTheme(raw: unknown): ThemePreference {
-  return raw === 'light' || raw === 'dark' || raw === 'system' ? raw : DEFAULT_PREFERENCES.theme;
-}
 
 function parseMode(raw: unknown): 'cpu' | 'local' {
   return raw === 'local' ? 'local' : 'cpu';
@@ -67,7 +59,6 @@ export function loadPreferences(storage: StorageReader | null): { readonly ok: b
       ok: true,
       prefs: {
         schemaVersion: 1,
-        theme: parseTheme(rec['theme']),
         sound: typeof rec['sound'] === 'boolean' ? rec['sound'] : false,
         lastMode: parseMode(rec['lastMode']),
         lastLevel: parseLevel(rec['lastLevel']),

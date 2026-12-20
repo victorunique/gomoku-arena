@@ -40,15 +40,14 @@ describe('preferences and repository persistence', () => {
 
     expect(loadPreferences(storage)).toEqual({ ok: true, prefs: DEFAULT_PREFERENCES });
 
-    const r1 = await savePreferencesPatch(storage, locks, { theme: 'dark', sound: true });
+    const r1 = await savePreferencesPatch(storage, locks, { sound: true, lastLevel: 'hard' });
     expect(r1.ok).toBe(true);
     if (r1.ok) {
       expect(r1.prefs).toEqual({
         schemaVersion: 1,
-        theme: 'dark',
         sound: true,
         lastMode: 'cpu',
-        lastLevel: 'easy',
+        lastLevel: 'hard',
         lastOpening: 'basic',
         lastFirstPlayer: 'P1',
       });
@@ -57,10 +56,17 @@ describe('preferences and repository persistence', () => {
     const r2 = await savePreferencesPatch(storage, locks, { lastMode: 'local' });
     expect(r2.ok).toBe(true);
     if (r2.ok) {
-      expect(r2.prefs.theme).toBe('dark');
-      expect(r2.prefs.lastLevel).toBe('easy');
+      expect(r2.prefs.sound).toBe(true);
+      expect(r2.prefs.lastLevel).toBe('hard');
       expect(r2.prefs.lastMode).toBe('local');
     }
+
+    // Legacy preferences containing removed `theme` field load cleanly
+    storage.setItem(PREFS_KEY, JSON.stringify({ schemaVersion: 1, theme: 'dark', sound: true, lastMode: 'cpu', lastLevel: 'medium' }));
+    const legacyPrefs = loadPreferences(storage);
+    expect(legacyPrefs.ok).toBe(true);
+    expect(legacyPrefs.prefs.sound).toBe(true);
+    expect(legacyPrefs.prefs.lastLevel).toBe('medium');
   });
 
   it('commits, detects cross-tab token conflicts, and protects corrupt/future records', async () => {

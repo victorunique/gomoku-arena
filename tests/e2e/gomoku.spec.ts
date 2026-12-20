@@ -91,13 +91,12 @@ test.describe('Gomoku Arena E2E', () => {
     await expect(page.getByTestId('turn-heading')).toContainText('Player 2');
   });
 
-  test('Classic Play vs Computer: reload resume, theme toggle, keyboard placement, and offline resilience', async ({ page, context }) => {
+  test('Classic Play vs Computer: reload resume, single-mode UI, keyboard placement, and offline resilience', async ({ page, context }) => {
     await page.setViewportSize({ width: 1280, height: 856 });
     await page.goto('/');
 
-    // Toggle Dark mode
-    await page.getByTestId('btn-theme').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    // Single-mode UI: no Dark/Light theme toggle button
+    await expect(page.getByTestId('btn-theme')).toHaveCount(0);
 
     // Start default Classic CPU game (You go first as Black)
     await page.getByTestId('btn-start').click();

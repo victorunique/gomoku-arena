@@ -15,7 +15,6 @@ export type DialogCallbacks = {
   readonly onOpenClearData: () => void;
   readonly onConfirmClearData: () => void;
   readonly onToggleSound: () => void;
-  readonly onToggleTheme: () => void;
   readonly onOpenLeave: () => void;
   readonly onReloadConflict: () => void;
 };
@@ -60,12 +59,11 @@ function renderHelpDialog(cb: DialogCallbacks): HTMLElement {
   );
 }
 
-function renderMoreDialog(state: AppState, isDark: boolean, cb: DialogCallbacks): HTMLElement {
+function renderMoreDialog(state: AppState, cb: DialogCallbacks): HTMLElement {
   const controls = deriveControls(state.record, state.position, state.isThinking, state.hint !== null);
   const items: Node[] = [
     buttonEl(COPY.newGame, cb.onOpenLeave, { className: 'btn-full', testId: 'more-new-game' }),
     buttonEl(state.prefs.sound ? COPY.soundOn : COPY.soundOff, cb.onToggleSound, { className: 'btn-full', testId: 'more-sound' }),
-    buttonEl(isDark ? COPY.lightMode : COPY.darkMode, cb.onToggleTheme, { className: 'btn-full', testId: 'more-theme' }),
   ];
   if (controls.canOfferDraw) {
     items.push(buttonEl(COPY.offerDraw, cb.onOfferDraw, { className: 'btn-full', testId: 'more-offer-draw' }));
@@ -107,10 +105,10 @@ function renderConfirmDialog(
   );
 }
 
-function renderStateDialog(dialog: DialogState, state: AppState, isDark: boolean, cb: DialogCallbacks): HTMLElement {
+function renderStateDialog(dialog: DialogState, state: AppState, cb: DialogCallbacks): HTMLElement {
   const mode = state.record?.mode ?? 'local';
   if (dialog.type === 'help') return renderHelpDialog(cb);
-  if (dialog.type === 'more') return renderMoreDialog(state, isDark, cb);
+  if (dialog.type === 'more') return renderMoreDialog(state, cb);
   if (dialog.type === 'leave') {
     return renderConfirmDialog('Leave this game?', 'Your current game will be lost.', COPY.keepPlaying, COPY.leaveGame, true, cb.onClose, cb.onLeave, 'btn-confirm-leave');
   }
@@ -130,7 +128,7 @@ function renderStateDialog(dialog: DialogState, state: AppState, isDark: boolean
   return renderConfirmDialog(`${reqName} offers a draw.`, `${respName}, do you accept?`, COPY.decline, COPY.acceptDraw, false, () => cb.onRespondDraw(false), () => cb.onRespondDraw(true), 'btn-confirm-draw');
 }
 
-export function renderActiveDialog(state: AppState, isDark: boolean, cb: DialogCallbacks): HTMLElement | null {
+export function renderActiveDialog(state: AppState, cb: DialogCallbacks): HTMLElement | null {
   if (state.conflict) {
     return createModalFrame(
       COPY.conflictTitle,
@@ -144,5 +142,5 @@ export function renderActiveDialog(state: AppState, isDark: boolean, cb: DialogC
     );
   }
   if (state.dialog === null) return null;
-  return renderStateDialog(state.dialog, state, isDark, cb);
+  return renderStateDialog(state.dialog, state, cb);
 }

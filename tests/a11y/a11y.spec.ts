@@ -2,16 +2,16 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('WCAG 2.2 AA accessibility audit', () => {
-  test('Setup screen passes axe-core in Light and Dark themes', async ({ page }) => {
+  test('Setup screen passes axe-core in Classic and Pro (Swap2) views', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 856 });
     await page.goto('/');
 
-    const lightResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(lightResults.violations).toEqual([]);
+    const classicResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(classicResults.violations).toEqual([]);
 
-    await page.getByTestId('btn-theme').click();
-    const darkResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(darkResults.violations).toEqual([]);
+    await page.getByTestId('opening-swap2').click();
+    const proResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(proResults.violations).toEqual([]);
   });
 
   test('Arena play screen passes axe-core with active board and dialogs', async ({ page }) => {

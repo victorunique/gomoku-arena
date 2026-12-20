@@ -1,14 +1,12 @@
 import { buttonEl, h } from './dom';
 import { COPY } from './en-GB';
-import { brandLogoIcon, helpIcon, soundIcon, themeIcon } from './icons';
+import { brandLogoIcon, helpIcon, soundIcon } from './icons';
 
 export type AppBarProps = {
-  readonly isDark: boolean;
   readonly soundOn: boolean;
   readonly compactIcons: boolean;
   readonly onHelp: () => void;
   readonly onToggleSound: () => void;
-  readonly onToggleTheme: () => void;
 };
 
 export function renderAppBar(props: AppBarProps): HTMLElement {
@@ -34,14 +32,5 @@ export function renderAppBar(props: AppBarProps): HTMLElement {
     testId: 'btn-sound',
   });
 
-  const themeText = props.isDark ? COPY.lightMode : COPY.darkMode;
-  const themeBtn = buttonEl(themeText, props.onToggleTheme, {
-    className: 'btn-ghost',
-    icon: themeIcon(props.isDark),
-    ariaLabel: props.isDark ? COPY.switchLight : COPY.switchDark,
-    iconOnly: props.compactIcons,
-    testId: 'btn-theme',
-  });
-
-  return h('header', 'app-bar', [brand, h('nav', 'app-bar-actions', [helpBtn, soundBtn, themeBtn])]);
+  return h('header', 'app-bar', [brand, h('nav', 'app-bar-actions', [helpBtn, soundBtn])]);
 }

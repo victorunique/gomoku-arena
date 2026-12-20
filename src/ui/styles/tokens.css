@@ -1,57 +1,50 @@
-/* Gomoku Arena GA 1.0 Design Tokens */
-:root,
-[data-theme="light"] {
-  --page: #F5F6FF;
-  --ink: #171B42;
-  --board: #D7E1FC;
-  --line: #126278;
-  --action: #4526B9;
-  --on-action: #FFFFFF;
-  --surface: #FFFFFF;
-  --muted: #4E5981;
-  --control-border: #6474A4;
-  --divider: #D6DCF2;
-  --selection: #E8E4FF;
-  --danger: #B11A43;
-  --board-frame: #C6D4FA;
-  --overlay: rgba(23, 27, 66, 0.52);
-  --dot-pattern: rgba(69, 38, 185, 0.06);
-  --hero-bg: linear-gradient(145deg, #27317A 0%, #141B4B 100%);
-}
-
-[data-theme="dark"] {
-  --page: #0D102B;
-  --ink: #F5F6FF;
-  --board: #252D57;
-  --line: #8F9CD8;
-  --action: #37F4ED;
-  --on-action: #0D102B;
-  --surface: #181E43;
-  --muted: #B6BFEB;
-  --control-border: #8295D0;
-  --divider: #2A3465;
-  --selection: #103846;
-  --danger: #FF97AB;
-  --board-frame: #1E2549;
-  --overlay: rgba(5, 7, 22, 0.72);
-  --dot-pattern: rgba(143, 156, 216, 0.08);
-  --hero-bg: linear-gradient(145deg, #212A63 0%, #12173B 100%);
-}
-
+/* Gomoku Arena GA 1.1 - Sunlit Honey Wood & Toybox Pop (Single Mode) */
 :root {
-  --stone-black: #050716;
+  --page: #E8F8FF;
+  --page-dot: rgba(24, 117, 199, 0.11);
+  --surface: #FFFFFF;
+  --ink: #1F2D3D;
+  --muted: #4A5F75;
+
+  --board: #F3D59E;
+  --board-deep: #EAC380;
+  --board-frame: #6B442A;
+  --line: #6E4A2C;
+
+  --action: #C83E14;
+  --action-hover: #B2340E;
+  --action-lip: #8F2709;
+  --on-action: #FFFFFF;
+
+  --accent-blue: #1261A8;
+  --accent-blue-lip: #0D4B84;
+  --hint-accent: #0F8A70;
+  --last-dot: #FF5757;
+
+  --control-border: #B8CFE3;
+  --control-lip: #D4E4F2;
+  --divider: #D6EAF8;
+  --selection: #FFF2E2;
+  --selection-blue: #E3F2FF;
+  --danger: #C21E4A;
+  --danger-lip: #921235;
+  --overlay: rgba(31, 45, 61, 0.45);
+  --card-shadow: 0 10px 28px rgba(31, 45, 61, 0.09);
+
+  --stone-black: #1B202C;
   --stone-white: #FFFFFF;
-  --stone-dark-rim: #AAB5F6;
-  --stone-light-rim: #334584;
+  --stone-dark-rim: #495268;
+  --stone-light-rim: #8A96A8;
+
   --hit-min: 44px;
   --grid-zoom-min: 32px;
-  --button-radius: 12px;
-  --card-radius: 14px;
+  --button-radius: 14px;
+  --card-radius: 18px;
   --board-radius: 16px;
-  --dialog-radius: 20px;
-  --stone-duration: 120ms;
+  --dialog-radius: 22px;
+  --stone-duration: 130ms;
   --win-duration: 360ms;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Nunito", "Quicksand", "Fredoka", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {

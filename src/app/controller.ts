@@ -4,7 +4,7 @@ import { applyEvent, createInitialRecord, replayRecord } from '../domain/replay'
 import type { Level, Mode, MoveEvent, OpeningRule, Position, RecordV1, Seat, Stone, Turn } from '../domain/types';
 import { applyUndo } from '../domain/undo';
 import type { LockProvider } from '../platform/locks';
-import { loadPreferences, savePreferencesPatch, type PreferencesV1, type ThemePreference } from '../platform/preferences';
+import { loadPreferences, savePreferencesPatch, type PreferencesV1 } from '../platform/preferences';
 import { clearLocalData, commitGameRecord, loadGameRecord, type RecordToken, type StorageLike } from '../platform/repository';
 import type { SoundPlayer } from '../platform/sound';
 import { isMatchingStamp, PROTOCOL_VERSION, type EngineReply, type EngineRequest, type Proposal } from '../worker/protocol';
@@ -57,7 +57,6 @@ export type AppController = {
   readonly leaveToSetup: () => Promise<void>;
   readonly openDialog: (type: 'help' | 'more' | 'leave' | 'resign' | 'clear-data') => void;
   readonly closeDialog: () => void;
-  readonly setTheme: (theme: ThemePreference) => Promise<void>;
   readonly toggleSound: () => Promise<void>;
   readonly confirmClearLocalData: () => Promise<void>;
   readonly reloadFromConflict: () => Promise<void>;
@@ -540,11 +539,6 @@ class GomokuController implements AppController {
   public closeDialog(): void {
     this.emit({ dialog: null });
     this.reconcileTasks();
-  }
-
-  public async setTheme(theme: ThemePreference): Promise<void> {
-    const res = await savePreferencesPatch(this.deps.storage, this.deps.locks, { theme });
-    this.emit({ prefs: res.ok ? res.prefs : { ...this.state.prefs, theme } });
   }
 
   public async toggleSound(): Promise<void> {

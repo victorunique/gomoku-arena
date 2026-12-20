@@ -470,7 +470,7 @@ Vite 生产构建采用 `import EngineWorker from './engine.worker.ts?worker&inl
 | 键或资源 | 内容 | 生命周期 |
 |---|---|---|
 | `gomoku-arena:game` | §06 的 RecordV1 JSON，最多一局。限制 64 KiB UTF-8 作为异常数据保护 | 开局写空历史，每次棋局确认后更新。胜、和、认输、确认离开时删除 |
-| `gomoku-arena:preferences` | `schemaVersion:1`、`theme:system/light/dark`、`sound:boolean`、`lastMode:cpu/local`、`lastLevel:easy/medium/hard`、`lastOpening:basic/swap2`、`lastFirstPlayer:P1/P2` | 首次使用系统主题，默认 `basic`（Classic）与 `P1` 先手。仅更新变化字段，保留上一次电脑难度 |
+| `gomoku-arena:preferences` | `schemaVersion:1`、`sound:boolean`、`lastMode:cpu/local`、`lastLevel:easy/medium/hard`、`lastOpening:basic/swap2`、`lastFirstPlayer:P1/P2` | 单一明亮木质主题（自动忽略旧版 `theme` 字段），默认 `basic`（Classic）与 `P1` 先手。仅更新变化字段，保留上一次电脑难度 |
 | `gomoku-arena:write` | Web Locks 的同源独占锁名，不是数据键 | 所有协作的页面版本使用同名短锁，不跨用户思考、动画或线程计算持锁 |
 
 键名不随版本变化，版本在对象内部。发布新版本时旧标签仍能察觉记录变化。不得调用 `localStorage.clear()` 删除整个站点内容。读取、序列化和写入均需捕获异常，区分权限、容量、格式、未来版本及并发冲突。

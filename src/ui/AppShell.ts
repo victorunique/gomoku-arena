@@ -113,12 +113,6 @@ export class AppShell {
     return this.zoomed ? computeZoomScale(this.boardSize) : 1;
   }
 
-  private isDarkTheme(state: AppState): boolean {
-    if (state.prefs.theme === 'dark') return true;
-    if (state.prefs.theme === 'light') return false;
-    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-
   private measureViewport(): void {
     const w = window.innerWidth;
     const hVal = window.innerHeight;
@@ -246,7 +240,7 @@ export class AppShell {
     this.syncBoard();
   }
 
-  private buildDialogCallbacks(isDark: boolean): DialogCallbacks {
+  private buildDialogCallbacks(): DialogCallbacks {
     return {
       onClose: () => this.ctrl.closeDialog(),
       onLeave: () => void this.ctrl.leaveToSetup(),
@@ -258,7 +252,6 @@ export class AppShell {
       onOpenClearData: () => this.ctrl.openDialog('clear-data'),
       onConfirmClearData: () => void this.ctrl.confirmClearLocalData(),
       onToggleSound: () => void this.ctrl.toggleSound(),
-      onToggleTheme: () => void this.ctrl.setTheme(isDark ? 'light' : 'dark'),
       onOpenLeave: () => this.ctrl.openDialog('leave'),
       onReloadConflict: () => void this.ctrl.reloadFromConflict(),
     };
@@ -319,9 +312,7 @@ export class AppShell {
 
   public render(): void {
     const state = this.ctrl.getState();
-    const isDark = this.isDarkTheme(state);
     const hadBoardFocus = this.showFocus || this.boardStage.contains(document.activeElement);
-    document.documentElement.dataset['theme'] = isDark ? 'dark' : 'light';
     if (state.announcement !== '' && this.announcer.textContent !== state.announcement) {
       this.announcer.textContent = state.announcement;
     }
@@ -330,17 +321,15 @@ export class AppShell {
     shell.dataset['narrow'] = String(this.narrow);
     shell.append(
       renderAppBar({
-        isDark,
         soundOn: state.prefs.sound,
         compactIcons: this.layout === 'mobile',
         onHelp: () => this.ctrl.openDialog('help'),
         onToggleSound: () => void this.ctrl.toggleSound(),
-        onToggleTheme: () => void this.ctrl.setTheme(isDark ? 'light' : 'dark'),
       }),
       ...this.renderBanners(state),
       this.renderMainScreen(state),
     );
-    const modal = renderActiveDialog(state, isDark, this.buildDialogCallbacks(isDark));
+    const modal = renderActiveDialog(state, this.buildDialogCallbacks());
     const restoreBoardFocus = hadBoardFocus && state.screen === 'play' && modal === null;
     this.root.replaceChildren(shell, this.announcer);
     if (modal !== null) this.root.append(modal);

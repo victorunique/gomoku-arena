@@ -22,13 +22,13 @@ export function brandLogoIcon(): SVGSVGElement {
   svg.setAttribute('height', '26');
   svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = [
-    '<circle cx="7" cy="21" r="3.2" fill="var(--action)" />',
-    '<circle cx="14" cy="14" r="3.2" fill="var(--action)" />',
-    '<circle cx="21" cy="7" r="3.2" fill="var(--action)" />',
-    '<circle cx="7" cy="14" r="2.2" fill="var(--muted)" />',
-    '<circle cx="14" cy="21" r="2.2" fill="var(--muted)" />',
-    '<circle cx="14" cy="7" r="2.2" fill="var(--muted)" />',
-    '<circle cx="21" cy="14" r="2.2" fill="var(--muted)" />',
+    '<circle cx="7" cy="21" r="3.4" fill="var(--action)" />',
+    '<circle cx="14" cy="14" r="3.4" fill="var(--action)" />',
+    '<circle cx="21" cy="7" r="3.4" fill="var(--action)" />',
+    '<circle cx="7" cy="14" r="2.3" fill="var(--accent-blue)" />',
+    '<circle cx="14" cy="21" r="2.3" fill="var(--accent-blue)" />',
+    '<circle cx="14" cy="7" r="2.3" fill="var(--accent-blue)" />',
+    '<circle cx="21" cy="14" r="2.3" fill="var(--accent-blue)" />',
   ].join('');
   return svg;
 }
@@ -41,12 +41,6 @@ export function soundIcon(on: boolean): SVGSVGElement {
   return on
     ? createIconSvg('<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/>')
     : createIconSvg('<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/>');
-}
-
-export function themeIcon(isDark: boolean): SVGSVGElement {
-  return isDark
-    ? createIconSvg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/>')
-    : createIconSvg('<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>');
 }
 
 export function undoIcon(): SVGSVGElement {
